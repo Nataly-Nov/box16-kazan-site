@@ -1,0 +1,2108 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Бокс 16 — ТО, диагностика и ремонт автомобилей в Казани. Смета до начала работ.">
+<link rel="icon" href="box16-logo.svg" type="image/svg+xml">
+<title>Бокс 16 — автосервис в Казани</title>
+<style>
+@font-face{
+  font-family:Manrope;
+  src:url("manrope.woff2") format("woff2");
+  font-style:normal;
+  font-weight:200 800;
+  font-display:swap;
+}
+:root{
+  color-scheme:dark;
+  --orange:#ff681a;
+  --ink:#111315;
+  --white:#f7f7f5;
+  --muted:#bfc1c2;
+  --line:#ffffff26;
+  --header-height:clamp(84px,7.15vw,114px);
+}
+*{box-sizing:border-box}
+body{margin:0;background:#21262C;color:var(--white);font-family:Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--orange);outline-offset:5px}
+header{
+  margin-inline:5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  min-height:var(--header-height);
+  border-bottom:1px solid var(--line);
+  gap:20px;
+}
+.brand{display:flex;flex:none;align-items:center;width:clamp(156px,14vw,206px);min-height:44px}
+.brand img{display:block;width:100%;height:auto}
+nav{display:flex;align-items:center;gap:clamp(18px,3vw,48px)}
+nav a,nav button{display:inline-flex;align-items:center;min-height:44px;color:var(--white);font-size:1rem;text-decoration:none;background:none;border:0;padding:6px 0;white-space:nowrap}
+nav a:hover,nav button:hover{color:var(--orange)}
+.hero{
+  position:relative;
+  isolation:isolate;
+  overflow:clip;
+  display:grid;
+  grid-template-columns:minmax(0,46fr) minmax(0,54fr);
+  align-items:center;
+  gap:clamp(20px,2vw,42px);
+  min-height:clamp(min(50vw,960px),calc(100svh - var(--header-height)),min(60vw,1080px));
+  padding:clamp(28px,5vh,58px) 5%;
+}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1{font-family:Manrope,Arial,sans-serif;line-height:1.04}
+.title-prefix{
+  display:block;
+  margin-bottom:.38em;
+  color:#e6e8e9;
+  font-size:clamp(20px,2.12vw,37px);
+  font-weight:500;
+  letter-spacing:.085em;
+}
+.title-dot{color:var(--orange)}
+.title-main{display:block;font-size:clamp(38px,4.6vw,87px);font-weight:700;letter-spacing:-.047em}
+h2{font-size:clamp(32px,3.6vw,56px);letter-spacing:-.045em;line-height:1.08}
+h3{font-size:1.3rem;line-height:1.2}
+p{margin:0;color:var(--muted);font-size:1rem;line-height:1.55}
+.copy p{margin-top:24px;font-size:clamp(16px,1.36vw,21px)}
+.hero-city{white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:31px}
+.action{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid #ffffff55;
+  border-radius:8px;
+  padding:0 22px;
+  min-height:54px;
+  color:var(--white);
+  background:#151719aa;
+  font-weight:700;
+  font-size:1rem;
+  text-decoration:none;
+  text-align:center;
+}
+.action:hover{border-color:var(--orange)}
+.primary{background:var(--orange);border-color:var(--orange);color:#17100a}
+.primary:hover{background:#ff8138}
+.glass{
+  background:linear-gradient(120deg,#636f7e75,#26303bab 85%);
+  border:1px solid #e2ebf45c;
+  box-shadow:inset 0 1px #f2f7fd24,0 8px 24px #05080d47;
+  backdrop-filter:blur(16px) saturate(118%);
+}
+.action.glass:hover{border-color:#ff985d}
+.visual{display:grid;place-items:center;margin:0}
+.hero-scene{
+  position:absolute;
+  top:0;
+  right:0;
+  z-index:-1;
+  width:100%;
+  margin:0;
+  mask-image:linear-gradient(#000 94%,transparent);
+}
+.hero-scene img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+.hero-scene::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    linear-gradient(#eef3f51b 1px,transparent 1px),
+    linear-gradient(90deg,#eef3f51b 1px,transparent 1px);
+  background-size:36px 36px;
+  mix-blend-mode:screen;
+  mask-image:
+    radial-gradient(ellipse 23% 43% at 68.5% 49.5%,transparent 93%,#000 100%),
+    radial-gradient(ellipse 34% 54% at 75% 43%,#000 30%,transparent 82%);
+  mask-composite:intersect;
+}
+.estimate{
+  position:absolute;
+  right:5%;
+  bottom:clamp(70px,12vh,126px);
+  width:max-content;
+  max-width:100%;
+  padding:12px 16px;
+  border-radius:8px;
+  font-size:clamp(1rem,1.14vw,1.22rem);
+}
+.estimate h2{font-size:inherit;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.estimate-line{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:8px}
+.estimate-label{color:#ff853e;font-weight:700}
+.estimate-value{color:var(--white);font-size:1.13em;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.main-content{margin-inline:clamp(5%,calc(25% - 140px),15%)}
+.section{padding:clamp(44px,7vw,94px) 0;border-top:1px solid var(--line)}
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,26px);margin-top:28px}
+.service{display:grid;align-content:start;gap:12px;padding:22px;border:1px solid var(--line);border-radius:10px;background:#191c1e}
+.service a{width:max-content;color:#ff985d;text-underline-offset:.25em}
+.process{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-left:1.45rem;margin:26px 0 0}
+.process ::marker{color:#ff985d;font-weight:700}
+.process p{margin-top:7px}
+.calculator{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start;gap:clamp(16px,4vw,52px);margin-top:26px}
+#to-options{min-inline-size:0;margin:0;padding:0;border:0}
+#to-options legend{margin-bottom:12px;font-size:1.1rem;font-weight:700}
+.to-row{
+  display:grid;
+  grid-template-columns:1.25rem minmax(0,1fr) auto;
+  gap:12px;
+  align-items:center;
+  min-height:58px;
+  padding:12px 0;
+  border-top:1px solid var(--line);
+  font-size:1rem;
+}
+.to-row:last-child{border-bottom:1px solid var(--line)}
+label.to-row{cursor:pointer}
+.to-row input{appearance:auto;accent-color:var(--orange);width:1.15rem;height:1.15rem;margin:0;cursor:pointer}
+.base-mark{color:#ff985d;text-align:center}
+.to-row strong{white-space:nowrap}
+.summary{padding:22px;border:1px solid var(--line);border-radius:10px;background:#1a1d1f}
+.summary output{display:block;font-size:clamp(32px,5vw,48px);font-weight:800;margin:7px 0 10px;font-variant-numeric:tabular-nums}
+dialog{width:min(92%,440px);background:#1c2022;color:var(--white);border:1px solid var(--line);border-radius:12px;padding:25px}
+dialog::backdrop{background:#000a}
+dialog h2{font-size:1.6rem}
+dialog p{margin:12px 0 22px}
+@media(max-width:850px){
+  header{min-height:0;padding-block:15px;flex-wrap:wrap;gap:12px}
+  nav{gap:clamp(16px,5vw,30px);flex-wrap:wrap}
+  .hero{display:block;min-height:0;padding-top:28px}
+  .title-prefix{font-size:clamp(18px,4.2vw,29px)}
+  .title-main{font-size:clamp(34px,9.7vw,68px)}
+  .copy p{margin-top:15px;font-size:1rem}
+  .actions{margin-top:19px}
+  .action{padding-inline:14px;min-height:48px;font-size:.94rem}
+  .visual{margin-top:12px}
+  .hero-scene{position:relative;top:auto;right:auto;z-index:auto;width:min(100%,525px);mask-image:none}
+  .hero-scene::after{display:none}
+  .hero-scene img{aspect-ratio:1;object-fit:cover;object-position:right center}
+  .estimate{position:relative;bottom:auto;right:auto;justify-self:end;margin-top:-32px}
+}
+@media(max-width:650px){
+  .services,.process,.calculator{grid-template-columns:1fr}
+  .services,.process{gap:12px}
+  .service,.summary{padding:17px}
+  .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+}
+@media(max-width:540px){
+  header{padding-block:13px 4px;gap:4px}
+  nav{width:100%;justify-content:space-between;gap:8px}
+  nav a,nav button{font-size:.94rem}
+  .actions{grid-template-columns:1fr}
+  .hero-scene img{aspect-ratio:1.2;object-position:88% center}
+}
+</style>
+<style>
+/* First-screen revision. The following sections retain their existing styles. */
+@font-face{
+  font-family:Montserrat;
+  src:url("montserrat-variable.ttf") format("truetype");
+  font-style:normal;
+  font-weight:100 900;
+  font-display:swap;
+}
+/* All tokens and typography below are scoped to the header and first screen. */
+header,.hero{--header-height:84px;font-family:Montserrat,Arial,sans-serif;background:#21262c;color:#f7f7f5}
+header{position:relative;z-index:2;margin-inline:0;padding:0 5%;min-height:84px;height:84px;border-bottom:0}
+header nav a,header nav button{font-family:inherit;font-weight:500;font-size:15px}
+.hero{
+  --disc-floor:43.9977vw;
+  display:block;min-height:0;
+  padding:0 5%;
+}
+.hero .copy{position:relative;z-index:1;width:56%;padding-top:clamp(112px,15svh,180px);padding-bottom:0}
+.hero h1{font-family:inherit}
+.hero .title-prefix{font-size:clamp(20px,1.9vw,32px);font-weight:400;letter-spacing:.105em;margin-bottom:.52em}
+.hero .title-main{font-size:clamp(44px,4.85vw,88px);font-weight:800;letter-spacing:-.035em;white-space:nowrap;line-height:1.07}
+.hero .copy .hero-subtitle{
+  display:flex;align-items:center;gap:.52em;max-width:none;margin-top:22px;
+  color:#f7f7f5;font-size:clamp(12px,1.08vw,17px);font-weight:400;line-height:1.55;white-space:nowrap;
+}
+.hero .subtitle-dot{flex:none;color:#ff681a;font-size:1.15em;font-weight:700;line-height:1}
+.hero .actions{display:flex;flex-wrap:nowrap;gap:14px;margin-top:29px}
+.hero .action{
+  min-height:56px;padding:12px 23px;border-radius:9px;font-family:inherit;
+  font-size:clamp(14px,1.04vw,17px);font-weight:600;line-height:1.3;
+  transition:background .18s,border-color .18s,transform .18s;
+}
+.hero .action:hover{transform:translateY(-2px)}
+.hero .action:active{transform:translateY(0)}
+.hero .primary{background:#ff681a;border-color:#ff681a;color:#17100a}
+.hero .primary:hover{background:#ff7b36}
+.hero .action.glass{
+  background:linear-gradient(115deg,#eef2f526 0%,#c4cbd114 43%,#30373e36 100%);border:1px solid #f1f4f56b;
+  box-shadow:inset 1px 1px #ffffff24,inset 0 -1px #05070838,0 6px 14px #00000018;
+  backdrop-filter:blur(18px) saturate(60%) brightness(1.12);-webkit-backdrop-filter:blur(18px) saturate(60%) brightness(1.12);
+}
+.hero .action.glass:hover{border-color:#ff681a;background:linear-gradient(115deg,#eef2f533 0%,#c4cbd11f 43%,#30373e40 100%)}
+.hero-scene{
+  position:absolute;inset:0;z-index:0;width:100%;height:100%;margin:0;
+  pointer-events:none;mask-image:none;overflow:hidden;
+}
+.hero-scene::after{content:none}
+.hero-scene .scene-layer{position:absolute;inset:0;z-index:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.hero-scene .scene-studio{object-position:center bottom;opacity:.94}
+.hero-scene .scene-workshop{
+  inset:42% -2% auto auto;width:52%;height:auto;max-height:100%;object-fit:contain;object-position:right 42%;opacity:.48;
+  transform:translateY(-42%);
+  /* Fade on the image's own bounds, not the taller contain box: no hard floor edge. */
+  mask-image:linear-gradient(90deg,transparent,#000 42%),linear-gradient(transparent,#000 12%,#000 65%,transparent);
+  mask-composite:intersect;
+}
+.hero-scene .scene-grid{
+  object-position:center;
+  mask-image:linear-gradient(90deg,#0006,rgb(0 0 0 / .47) 31% 44%,#0006 50%);
+}
+.hero-scene::before{
+  content:"";position:absolute;inset:0;z-index:3;
+  background:linear-gradient(90deg,#21262caa,transparent 61%),linear-gradient(0deg,#21262c 0%,#21262c00 24%);
+}
+/* Graphic stack: floor=0, transparent SVG shadow=1, original disc=2, unchanged scene grade=3. */
+.hero-scene .scene-shadow{
+  position:absolute;inset:auto;z-index:1;right:11%;top:0;width:46%;height:auto;
+  aspect-ratio:auto;object-fit:contain;object-position:center;pointer-events:none;
+  /* 135 / 1900 = 7.10526316%; matches the disc's 135 / 1800 = 7.5% source offset. */
+  transform:translateY(-7.10526316%);
+}
+.hero-scene .scene-disc{z-index:2}
+/* Original disc proportions and hard crop; desktop size also responds to viewport height below. */
+.hero-scene .scene-disc{
+  position:absolute;inset:auto;right:11%;top:0;width:46%;height:auto;
+  aspect-ratio:auto;object-fit:contain;object-position:center;transform:translateY(-7.5%);
+  /* Orange starts at source y=142; the hard cut at y=135 preserves the entire caliper. */
+  clip-path:inset(7.5% 0 0 0);
+}
+/* The opening follows the disc at every breakpoint and sits behind its rim. */
+.hero-scene .scene-disc-opening{z-index:1;aspect-ratio:1741 / 1800}
+.hero-scene .scene-disc-opening::before{
+  content:"";position:absolute;inset:38.5% 39% 39.2% 45%;border-radius:50%;
+  background:linear-gradient(#19222a8c,#19222a8c),url("box16-workshop.jpg") center 53% / auto 325% no-repeat;
+}
+.hero-stats{
+  position:absolute;left:5%;top:calc(var(--disc-floor) - 72px);z-index:1;
+  display:grid;grid-template-columns:repeat(3,max-content);column-gap:12px;width:max-content;max-width:51%;
+  margin:0;padding:0;list-style:none;transform:translateY(-12px);
+}
+.hero-stats li{display:flex;flex-direction:column;justify-content:flex-start;gap:7px;min-width:0;padding:0 14px;border-left:1px solid #ff681a}
+.hero-stats li:first-child{padding-left:14px}
+.hero-stats strong{font-size:clamp(30px,2.85vw,46px);line-height:1.1;font-weight:700;letter-spacing:-.025em;white-space:nowrap}
+.hero-stats span{color:#b2b6bb;font-size:clamp(11px,.96vw,15px);font-weight:400;line-height:1.4}
+.hero .visual{display:contents}
+.hero .estimate{
+  position:absolute;z-index:1;right:5%;top:calc(var(--disc-floor) - 102px);bottom:auto;
+  width:320px;max-width:34%;min-height:102px;margin:0;padding:16px 22px;
+  --estimate-radius:16px;
+  container-type:inline-size;
+  display:grid;grid-template-columns:minmax(0,1fr);align-content:center;row-gap:6px;
+  background:#2634418c;border:1px solid #c1c9d194;border-radius:var(--estimate-radius);
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+  font-size:15px;text-align:left;
+}
+.hero .estimate::before{
+  content:"";position:absolute;inset:-1px -1px auto;height:var(--estimate-radius);
+  border:1px solid #ff681a;border-bottom:0;border-radius:var(--estimate-radius) var(--estimate-radius) 0 0;
+  pointer-events:none;mask-image:linear-gradient(#000,transparent);
+}
+/* Offset the Montserrat glyph bearings so the visible edges share the same inset. */
+.hero .estimate h2{
+  margin-inline:-.099em -.070em;
+  font-size:7.65cqi;font-weight:600;letter-spacing:0;line-height:1.2;
+  text-align:justify;text-align-last:justify;white-space:nowrap;color:#fff;
+}
+.hero .estimate-line{justify-content:space-between;align-items:baseline;gap:8px;margin-top:0}
+.hero .estimate-label{
+  margin-inline-start:-.087em;
+  font-size:clamp(14px,7.4cqi,21px);font-weight:700;line-height:1.1;color:#ff681a;
+}
+.hero .estimate-value{
+  margin-inline-end:-.042em;
+  font-size:29px;line-height:1.15;font-weight:700;color:#fff;
+}
+header nav button[data-preview]{anchor-name:--hero-contacts}
+.hero-socials{
+  position:absolute;inset-block-start:clamp(72px,12%,104px);
+  inset-inline-end:calc(5% + 36px);
+  inset-inline-end:anchor(--hero-contacts center,calc(5% + 36px));
+  z-index:1;transform:translateX(50%);display:grid;gap:14px;
+  margin:0;padding:0;list-style:none;color:#b2b6bb;
+}
+.hero-socials svg{display:block;width:24px;height:24px}
+@media(hover:hover) and (pointer:fine){
+  .hero-socials li{transition:color .18s ease}
+  .hero-socials li:hover{color:#ff681a}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-socials li{transition:none}
+}
+.car-brands{
+  --brand-image-max:calc((100cqi - 84px) / 8 - 8px);
+  position:absolute;left:5%;right:5%;top:calc(var(--disc-floor) + 36px);z-index:1;
+  container-type:inline-size;overflow:clip;margin:0;padding:18px 0 0;color:#b2b6bb;
+}
+.car-brands-track{
+  display:flex;width:200%;min-width:1664px;
+  animation:car-brands-scroll 40s linear infinite;
+}
+.car-brands-set{
+  flex:0 0 50%;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));
+  margin:0;padding:0;list-style:none;
+}
+.car-brand{
+  display:grid;grid-template-rows:44px auto;place-items:center;gap:4px;min-width:0;padding:0 4px;
+}
+.car-brand img{display:block;max-width:min(100%,var(--brand-image-max));object-fit:contain}
+.car-brand-name{font-size:clamp(9px,.72vw,12px);font-weight:600;line-height:1;text-align:center;white-space:nowrap}
+@keyframes car-brands-scroll{
+  to{transform:translateX(-50%)}
+}
+.car-brands:focus-within .car-brands-track{animation-play-state:paused}
+@media(hover:hover) and (pointer:fine){
+  .car-brands:hover .car-brands-track{animation-play-state:paused}
+}
+@media(prefers-reduced-motion:reduce){
+  .car-brands-track{width:100%;min-width:0;animation:none}
+  .car-brands-set{flex-basis:100%}
+  .car-brands-set[aria-hidden="true"]{display:none}
+}
+@media(prefers-reduced-motion:reduce) and (max-width:760px){
+  .car-brands-set{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:16px}
+  .car-brand-name{white-space:normal;overflow-wrap:anywhere}
+}
+@media(min-width:851px) and (max-width:1100px){
+  .hero .copy{width:57%;padding-top:clamp(80px,9vw,100px)}
+  .hero .actions{gap:10px}
+  .hero .action{padding-inline:17px;font-size:14px}
+  .hero-scene .scene-disc{right:5%;top:20px;width:46%}
+  .hero-scene .scene-shadow{right:5%;top:20px;width:46%}
+  .hero-stats{top:calc(var(--disc-floor) - 52px)}
+  .hero-stats li{padding-inline:14px}
+  .hero .estimate{top:calc(var(--disc-floor) - 82px);width:292px;max-width:34%;padding-inline:18px}
+  .hero .estimate-value{font-size:27px}
+  .car-brands{top:calc(var(--disc-floor) + 56px)}
+}
+/* Fit the desktop composition into the actual browser viewport, below the header.
+   Container units use the hero's full width and available height.
+   Reserve the logo row first; then size the disc and anchor its floor companions.
+   These rules intentionally exclude the mobile/tablet flow layout. */
+@media(min-width:851px){
+  .hero{
+    container-type:size;
+    height:calc(100svh - var(--header-height));
+    min-height:0;
+    overflow:visible;
+    --disc-top:0px;
+    --disc-right:11%;
+    --brands-gap:clamp(18px,3cqh,36px);
+    --brands-padding:clamp(10px,2cqh,18px);
+    --bottom-gap:clamp(16px,2.5cqh,28px);
+    --brands-reserve:calc(var(--brands-gap) + var(--brands-padding)*2 + 44px + var(--bottom-gap));
+    --disc-visible-height:min(43.9977cqw,calc(100cqh - var(--brands-reserve) - var(--disc-top)));
+    --disc-render-width:calc(var(--disc-visible-height)*1.04564565);
+    --disc-floor:calc(var(--disc-top) + var(--disc-visible-height));
+    --copy-top:clamp(24px,calc((100cqh - 360px)*.3),180px);
+    --stats-number-size:min(clamp(30px,2.85cqw,46px),max(26px,6.2cqh));
+    --stats-label-size:min(clamp(11px,.96cqw,15px),max(11px,2.6cqh));
+    --stats-height:calc(var(--stats-number-size)*1.1 + 7px + var(--stats-label-size)*1.4);
+    --estimate-height:clamp(94px,13.5cqh,102px);
+  }
+  .hero-scene::after{
+    content:"";inset:12% 24% 24% 33%;z-index:0;
+    background:url("box16-workshop.jpg") center / cover no-repeat;
+    mix-blend-mode:normal;opacity:.69;
+    filter:url(#workshop-detail-filter) grayscale(1) brightness(.82);
+    mask-image:radial-gradient(ellipse closest-side at 52% 53%,#000 10%,#000b 44%,transparent);
+  }
+  .hero .copy{padding-top:var(--copy-top)}
+  .hero .title-prefix{font-size:min(clamp(20px,1.9cqw,32px),max(18px,4cqh))}
+  .hero .title-main{font-size:min(clamp(44px,4.85cqw,88px),max(36px,11cqh))}
+  .hero .copy .hero-subtitle{
+    margin-top:min(22px,3cqh);
+    font-size:min(clamp(12px,1.08cqw,17px),max(12px,2.8cqh));
+  }
+  .hero .actions{margin-top:min(29px,4cqh);position:relative;top:clamp(0px,calc(100cqh - 360px),55px)}
+  .hero .action{min-height:clamp(48px,9cqh,56px);padding-block:clamp(9px,2cqh,12px)}
+  .hero-scene .scene-disc{top:var(--disc-top);right:var(--disc-right);width:var(--disc-render-width)}
+  .hero-scene .scene-shadow{top:var(--disc-top);right:var(--disc-right);width:var(--disc-render-width)}
+  .hero-stats{top:calc(var(--disc-floor) - var(--stats-height))}
+  .hero-stats strong{font-size:var(--stats-number-size)}
+  .hero-stats span{font-size:var(--stats-label-size)}
+  .hero .estimate{
+    top:calc(var(--disc-floor) - var(--estimate-height));
+    height:var(--estimate-height);min-height:0;padding-block:clamp(15px,2.2cqh,18px);
+  }
+  .car-brands{top:calc(var(--disc-floor) + var(--brands-gap));padding-block:var(--brands-padding) 0}
+  .car-brand img{max-height:clamp(30px,6cqh,44px)}
+}
+@media(min-width:851px) and (max-width:1100px){
+  .hero{--disc-top:20px;--disc-right:5%}
+  .hero .copy{padding-top:min(clamp(80px,9cqw,100px),var(--copy-top))}
+}
+@media(max-width:850px){
+  header{height:auto;min-height:84px;padding-block:14px;gap:10px}
+  header nav a,header nav button{font-size:14px}
+  .hero{min-height:0;padding:34px 5% 30px;display:flex;flex-direction:column}
+  .hero-socials{inset-block-start:0;inset-inline-end:calc(5% + 35px)}
+  .hero .copy{width:100%;padding:0}
+  .hero .title-prefix{font-size:clamp(18px,3.2vw,25px)}
+  .hero .title-main{font-size:clamp(34px,7vw,59px)}
+  .hero .copy .hero-subtitle{flex-wrap:wrap;justify-content:flex-start;gap:4px 8px;margin-top:18px;font-size:15px;white-space:normal}
+  .hero .hero-subtitle>span:not(.subtitle-dot){white-space:nowrap}
+  .hero .actions{margin-top:26px}
+  .hero-scene{position:relative;inset:auto;order:1;flex:none;width:calc(100% + 11.112%);height:440px;margin:30px -5.556% 0}
+  .hero-scene .scene-disc{width:390px;max-width:80%;right:13%;top:0}
+  .hero-scene .scene-shadow{width:390px;max-width:80%;right:13%;top:0}
+  .hero-scene .scene-studio{mask-image:linear-gradient(transparent,#000 18%,#000 85%,transparent)}
+  .hero-scene .scene-workshop{inset:42% -2% auto auto;width:64%;opacity:.43;mask-image:linear-gradient(transparent,#000 14%,#000 65%,transparent),linear-gradient(90deg,transparent,#000 45%);mask-composite:intersect}
+  .hero-scene .scene-grid{opacity:.32;mask-image:linear-gradient(transparent,#000 18%,#000 85%,transparent),linear-gradient(90deg,#000df,#000d5 45%,#000);mask-composite:intersect}
+  .hero .estimate{position:relative;order:2;inset:auto;align-self:flex-end;max-width:100%;width:320px;margin-top:-164px;padding:16px 22px}
+  .hero-stats{position:static;order:3;align-self:stretch;width:100%;max-width:none;grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1fr);column-gap:0;margin-top:30px}
+  .hero-stats li{padding-inline:14px}
+  .hero-stats strong{font-size:34px}
+  .hero-stats span{font-size:13px}
+  .car-brands{
+    --brand-image-max:calc((100cqi - 56px) / 8 - 8px);
+    position:relative;inset:auto;order:4;align-self:stretch;margin-top:26px;padding:20px 0 8px;
+  }
+  .car-brand img{max-height:36px}
+}
+@media(max-width:540px){
+  header{padding-block:12px 2px;gap:3px}
+  header nav{width:100%;justify-content:space-between;gap:8px}
+  header nav a,header nav button{font-size:12px}
+  .hero{padding-top:26px;padding-bottom:24px}
+  .hero-socials{inset-inline-end:calc(5% + 30px)}
+  .hero .title-main{font-size:clamp(29px,8.4vw,45px);letter-spacing:-.035em}
+  .hero .copy .hero-subtitle{font-size:13px;margin-top:16px;gap:3px 7px;line-height:1.65}
+  .hero .actions{display:grid;grid-template-columns:1fr;width:100%;gap:10px;margin-top:24px}
+  .hero .action{min-height:50px;font-size:14px;padding-inline:12px}
+  .hero-scene{height:270px;margin-top:22px}
+  .hero-scene .scene-disc{width:255px;right:13%;top:0}
+  .hero-scene .scene-shadow{width:255px;right:13%;top:0}
+  .hero .estimate{width:min(290px,100%);min-height:96px;margin-top:-122px;padding:16px 18px}
+  .hero .estimate-value{font-size:27px}
+  .hero-stats{margin-top:28px}
+  .hero-stats li{padding-inline:6px;gap:6px}
+  .hero-stats strong{font-size:clamp(22px,6.8vw,30px)}
+  .hero-stats span{font-size:11px;line-height:1.45}
+  .car-brands{
+    --brand-image-max:calc((100cqi - 36px) / 4 - 8px);
+    margin-top:24px;padding:16px 0 6px;
+  }
+  .car-brand img{max-height:32px}
+  .car-brand[data-brand="suzuki"] img{max-height:30px}
+}
+@media(max-width:360px){
+  .hero-socials{inset-block-start:-5px;gap:10px}
+  .hero-socials svg{width:20px;height:20px}
+}
+@media(prefers-reduced-motion:reduce){.hero .action{transition:none}}
+</style>
+<style id="services-styles">
+/* Services only. Approved illustration files are displayed whole and unprocessed. */
+#services{
+  position:relative;
+  padding-block:clamp(44px,5vw,80px) clamp(56px,6vw,96px);
+  min-height:100svh;border-top:0;background:#21262c;color:#f7f7f5;
+  font-family:Montserrat,Arial,sans-serif;
+}
+#services .services-kicker{
+  display:flex;align-items:center;gap:14px;margin:0;color:#f7f7f5;
+  font-size:clamp(14px,1.3vw,20px);font-weight:400;line-height:1.3;letter-spacing:.19em;
+}
+#services .services-kicker span{color:#ff681a;font-size:1.3em;font-weight:700;line-height:1;letter-spacing:0}
+#services h2{
+  margin:18px 0 0;font-family:inherit;font-size:clamp(32px,3.6vw,60px);
+  font-weight:700;line-height:1.12;letter-spacing:-.03em;
+}
+#services .services{
+  --services-row-offset:clamp(30px,2.8vw,48px);
+  display:grid;grid-template-columns:repeat(5,minmax(clamp(196px,15vw,264px),1fr));align-items:start;
+  gap:clamp(12px,1vw,18px);
+  /* Keep room for the lift and existing shadows within the scrollport. */
+  margin-block:calc(var(--services-row-offset) - 24px) -20px;
+  margin-inline:-14px;padding:24px 14px 20px;
+  overflow-x:auto;overflow-y:hidden;
+}
+@supports not selector(::-webkit-scrollbar){
+  #services .services{scrollbar-width:thin;scrollbar-color:#FF681A transparent}
+}
+#services .services::-webkit-scrollbar{height:6px}
+#services .services::-webkit-scrollbar-button{display:none;width:0;height:0}
+#services .services::-webkit-scrollbar-track{background:transparent}
+#services .services::-webkit-scrollbar-thumb{background:#FF681A;border-radius:999px}
+#services .services-arrow{
+  position:absolute;z-index:2;top:var(--services-image-center);transform:translateY(-50%);
+  display:grid;place-items:center;width:44px;height:44px;padding:0;
+  border:0;background:none;box-shadow:none;color:#FF681A;
+}
+#services .services-arrow[hidden]{display:none}
+#services .services-arrow:disabled{cursor:default}
+#services .services-arrow::before{
+  content:"";width:30px;height:30px;background:currentColor;
+  mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3E%3Cpath%20d='m9%205%207%207-7%207'%20stroke='black'%20stroke-width='3'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+#services .services-arrow--prev{left:max(-22px,-5vw)}
+#services .services-arrow--prev::before{transform:scaleX(-1)}
+#services .services-arrow--next{right:max(-22px,-5vw)}
+#services .service-slot{min-width:0}
+#services .service{
+  position:relative;display:flex;flex-direction:column;gap:0;min-width:0;margin:0;padding:0;
+  border:1px solid #f7f7f52e;border-radius:22px;background:#212427;
+  box-shadow:inset 0 -1px #ffffff12,0 8px 20px #00000024;
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  #services .service{transition:transform 250ms ease-out}
+  #services .service-slot:hover > .service{transform:translateY(-12px)}
+}
+#services .service::before{
+  content:"";position:absolute;inset:-1px -1px auto;height:32px;z-index:1;
+  border:1px solid #ff681a;border-bottom:0;border-radius:22px 22px 0 0;
+  mask-image:linear-gradient(#000 20%,transparent);pointer-events:none;
+}
+#services .service-image{
+  display:block;flex:none;width:100%;height:auto;margin:0;border-radius:21px 21px 0 0;
+}
+#services .service-body{
+  display:flex;flex-direction:column;gap:20px;min-width:0;
+  padding:clamp(14px,1.2vw,20px);
+}
+#services .service h3{
+  min-height:2.36em;margin:0;color:#f7f7f5;font-family:inherit;
+  font-size:clamp(17px,1.55vw,28px);font-weight:600;line-height:1.18;letter-spacing:-.025em;
+  text-wrap:initial;
+}
+#services .service-details{min-width:0;margin:0}
+#services .service-details summary{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  min-height:46px;padding:10px 14px;list-style:none;cursor:pointer;
+  border:1px solid #f7f7f540;border-radius:9px;background:#ffffff04;
+  box-shadow:inset 0 1px #ffffff10,inset 0 -1px #00000024;
+  color:#f7f7f5;font-family:inherit;font-size:clamp(14px,1.1vw,18px);font-weight:600;line-height:1.3;
+  transition:background .18s,border-color .18s;
+}
+#services .service-details summary::-webkit-details-marker{display:none}
+#services .service-details summary::marker{content:""}
+#services .service-details summary:hover{background:#ffffff0a;border-color:#ff681a99}
+#services .service-details summary svg{flex:none;color:#ff681a;transition:transform .18s}
+#services .service-details[open] summary svg{transform:rotate(90deg)}
+#services .service-description{padding-top:16px}
+#services .service-description p{margin:0;color:#b2b6bb;font-family:inherit;font-size:14px;font-weight:400;line-height:1.6}
+@media(max-width:1100px){
+  #services .services{grid-template-columns:repeat(5,calc((100% - 32px) / 3));gap:16px}
+  #services .service h3{font-size:22px}
+  #services .service-details summary{font-size:15px}
+}
+@media(max-width:760px){
+  #services .services{grid-template-columns:repeat(5,calc((100% - 16px) / 2));gap:16px}
+  #services h2{font-size:clamp(28px,5.5vw,40px)}
+  #services .service h3{font-size:21px}
+}
+@media(max-width:540px){
+  #services{min-height:0;padding-block:40px 48px}
+  #services .services-kicker{font-size:14px}
+  #services h2{margin-top:14px;font-size:clamp(28px,7vw,36px)}
+  #services .services{--services-row-offset:28px;grid-template-columns:repeat(5,100%);gap:22px}
+  #services .service-body{gap:18px;padding:20px}
+  #services .service h3{min-height:0;font-size:24px}
+  #services .service-details summary{min-height:48px;padding-inline:16px;font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  #services .service-details summary,#services .service-details summary svg{transition:none}
+}
+</style>
+<style id="process-styles">
+#process{
+  --process-dot-size:clamp(7px,.56vw,11px);
+  --process-title-gap:clamp(12px,1.75vw,34px);
+  padding-block:clamp(42px,3.7vw,72px) clamp(62px,7.6vw,148px);
+  border:0;background:#21262C;color:#fff;font-family:Montserrat,Arial,sans-serif;
+  text-align:left;
+}
+#process{
+  position:relative;isolation:isolate;container-type:inline-size;
+  --process-grid-hero-height:calc(100svh - 84px);
+}
+#process::before,#process::after{
+  /* Match the hero grid scale and extend through the main-content gutters. */
+  --grid-gutter:clamp(100cqi / 18,50cqi - 280px,300cqi / 14);
+  --grid-width:max(calc(100cqi + 2 * var(--grid-gutter)),calc(var(--process-grid-hero-height) * 16 / 9));
+  --grid-fade:linear-gradient(transparent,#000 20% 77%,transparent);
+  content:"";position:absolute;inset-block:0;inset-inline:calc(-1 * var(--grid-gutter));z-index:-1;
+  background:url("box16-grid.png") center top / var(--grid-width) auto repeat-y;
+  opacity:.45;pointer-events:none;mask-composite:intersect;
+}
+#process::before{
+  mask-image:var(--grid-fade),linear-gradient(90deg,transparent 30%,#000 46%);
+}
+#process::after{
+  /* Shift by 16 grid cells to fill the source image's transparent left edge. */
+  background-position-x:calc(50% - var(--grid-width) * .3);
+  mask-image:var(--grid-fade),linear-gradient(90deg,#000 30%,transparent 46%);
+}
+@media(max-width:850px){
+  #process{--process-grid-hero-height:440px}
+}
+@media(max-width:540px){
+  #process{--process-grid-hero-height:270px}
+}
+#process .process-kicker{
+  display:flex;align-items:center;gap:clamp(12px,1vw,20px);margin:0;
+  font-size:clamp(15px,1.66vw,32px);font-weight:500;line-height:1.2;
+}
+#process .process-dot{
+  display:inline-block;flex:none;width:var(--process-dot-size);height:var(--process-dot-size);
+  border-radius:50%;background:#FF681A;font-size:0;
+}
+#process h2{
+  display:flex;flex-wrap:wrap;align-items:center;gap:8px var(--process-title-gap);
+  margin:clamp(12px,.9vw,18px) 0 0;
+  font-size:clamp(30px,4vw,76px);font-weight:800;line-height:1.06;letter-spacing:-.015em;
+}
+#process .process-title-part{
+  display:inline-flex;align-items:center;gap:var(--process-title-gap);white-space:nowrap;
+}
+#process .process{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(34px,5.6vw,64px) clamp(22px,4%,76px);
+  margin:clamp(38px,2.9vw,60px) 0 0;padding:0;list-style:none;
+}
+#process .process-number{
+  display:block;color:#FF681A;font-size:clamp(48px,4.45vw,86px);
+  font-weight:500;line-height:1;
+}
+#process .process-number::after{
+  content:"";display:block;width:clamp(86px,9.2vw,176px);height:2px;
+  margin-top:clamp(12px,1.12vw,24px);background:#92989D;
+}
+#process h3{
+  margin:clamp(17px,1.45vw,28px) 0 0;
+  font-size:clamp(18px,1.86vw,36px);font-weight:600;line-height:1.2;
+}
+#process .process-caption{
+  margin:clamp(8px,.75vw,15px) 0 0;color:#B2B6BB;
+  font-size:clamp(15px,1.57vw,31px);font-weight:400;line-height:1.35;
+}
+@media(max-width:1100px){
+  #process .process{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #process h3{font-size:clamp(18px,2.4vw,26px)}
+  #process .process-caption{font-size:clamp(15px,2vw,21px)}
+}
+@media(max-width:650px){
+  #process h2{font-size:clamp(26px,7.4vw,38px)}
+  #process .process{grid-template-columns:1fr}
+}
+</style>
+<style id="calculator-styles">
+#calculator{
+  padding-block:clamp(44px,4vw,80px) clamp(56px,6vw,116px);
+  border:0;background:#21262C;color:#fff;font-family:Montserrat,Arial,sans-serif;
+}
+#calculator .calculator-kicker{
+  display:flex;align-items:center;gap:14px;margin:0;
+  font-size:clamp(15px,1.66vw,32px);font-weight:500;line-height:1.2;
+}
+#calculator .calculator-kicker span{
+  width:clamp(7px,.56vw,11px);height:clamp(7px,.56vw,11px);
+  border-radius:50%;background:#FF681A;font-size:0;
+}
+#calculator h2{
+  margin:clamp(12px,.9vw,18px) 0 0;
+  font-size:clamp(28px,3.75vw,72px);font-weight:800;line-height:1.08;letter-spacing:-.015em;
+}
+#calculator .calculator{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;
+  gap:clamp(26px,3.8vw,74px);margin-top:clamp(26px,2.35vw,46px);
+}
+#calculator #to-options{
+  display:grid;gap:clamp(17px,1.55vw,30px);min-width:0;margin:0;padding:0;border:0;
+}
+#calculator .calculator-field{display:grid;gap:clamp(8px,.6vw,12px);min-width:0}
+#calculator .calculator-field label{
+  font-size:clamp(15px,1.5vw,28px);font-weight:500;line-height:1.2;
+}
+#calculator .calculator-select{position:relative;min-width:0}
+#calculator .calculator-select::after{
+  content:"";position:absolute;top:50%;right:clamp(18px,2.35vw,44px);
+  width:clamp(9px,.87vw,16px);height:clamp(9px,.87vw,16px);
+  border:solid #fff;border-width:0 2px 2px 0;
+  transform:translateY(-70%) rotate(45deg);pointer-events:none;
+}
+#calculator select,#calculator .calculator-input{
+  appearance:none;display:block;width:100%;min-width:0;height:clamp(48px,4.1vw,76px);
+  padding:0 clamp(42px,4.2vw,78px) 0 clamp(14px,2vw,38px);
+  border:1px solid #868B90;border-radius:clamp(10px,.85vw,16px);
+  background:#21262C;color:#fff;color-scheme:dark;
+  font:inherit;font-size:clamp(15px,1.52vw,28px);text-overflow:ellipsis;
+}
+#calculator select:invalid,#calculator select:disabled,#calculator .calculator-input:disabled,
+#calculator .calculator-input::placeholder{color:#B2B6BB;opacity:1}
+#calculator .calculator-manual{display:grid;gap:8px}
+#calculator .calculator-field .calculator-manual[hidden],
+#calculator .calculator-list[hidden]{display:none}
+#calculator .calculator-manual .calculator-input{padding-right:clamp(14px,2vw,38px)}
+#calculator .calculator-list{
+  position:absolute;z-index:3;top:calc(100% + 4px);inset-inline:0;
+  max-height:min(16rem,38svh);overflow:auto;overscroll-behavior:contain;
+  margin:0;padding:4px;list-style:none;border:1px solid #868B90;border-radius:10px;
+  background:#21262C;color:#fff;scrollbar-width:thin;scrollbar-color:#FF681A #21262C;
+}
+#calculator .calculator-list li{
+  padding:10px 12px;border-radius:6px;font-size:clamp(15px,1.3vw,23px);cursor:pointer;
+}
+#calculator .calculator-list li:hover,#calculator .calculator-list .is-active{background:#ffffff17}
+#calculator .calculator-list [aria-selected="true"]{color:#FF681A}
+#calculator .calculator-input:focus-visible{outline-offset:2px}
+#calculator option{color:#fff;background:#21262C}
+#calculator .calculator-estimate{
+  --calculator-radius:clamp(20px,1.9vw,36px);
+  position:relative;min-width:0;margin-top:clamp(12px,1.25vw,24px);
+  padding:clamp(24px,3.7vw,70px);
+  border:1px solid #868B90;border-radius:var(--calculator-radius);
+  background:linear-gradient(145deg,#ffffff26,#ffffff0a 55%,#ffffff1a);
+  backdrop-filter:blur(12px);
+}
+#calculator .calculator-estimate::before{
+  content:"";position:absolute;inset:-1px -1px auto;height:36px;
+  border:2px solid #FF681A;border-bottom:0;
+  border-radius:var(--calculator-radius) var(--calculator-radius) 0 0;
+  mask-image:linear-gradient(#000 18%,transparent);pointer-events:none;
+}
+#calculator .calculator-estimate h3{
+  margin:0;font-size:clamp(23px,2.55vw,48px);font-weight:700;line-height:1.15;letter-spacing:-.025em;
+}
+#calculator .calculator-breakdown{
+  display:grid;gap:8px;margin:clamp(16px,1.3vw,24px) 0 0;
+  font-size:clamp(13px,1.05vw,19px);line-height:1.35;
+}
+#calculator .calculator-breakdown > div{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.55fr);gap:12px;
+}
+#calculator .calculator-breakdown dt{color:#B2B6BB}
+#calculator .calculator-breakdown dd{margin:0;text-align:right;overflow-wrap:anywhere}
+#calculator .calculator-breakdown small{display:block;margin-top:4px;color:#B2B6BB;font-size:.85em}
+#calculator .calculator-breakdown small[hidden]{display:none}
+#calculator .calculator-materials-note,#calculator .calculator-disclaimer{
+  margin:12px 0 0;color:#B2B6BB;font-size:clamp(13px,.92vw,17px);line-height:1.45;
+}
+#calculator .calculator-submit:disabled{cursor:default;opacity:.65}
+#calculator .calculator-total{
+  display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 12px;
+  margin-top:clamp(22px,2.45vw,48px);padding-top:clamp(18px,1.95vw,38px);
+  border-top:1px solid #9B9FA4;
+}
+#calculator .calculator-total-label{
+  font-size:clamp(21px,2.45vw,45px);font-weight:600;line-height:1.2;
+}
+#calculator #to-total{
+  margin-left:auto;color:#fff;font-size:clamp(36px,4.7vw,86px);font-weight:800;
+  line-height:1.05;white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+#calculator .calculator-submit{
+  width:100%;min-height:clamp(52px,5.75vw,106px);margin-top:clamp(28px,3.9vw,76px);padding:10px 16px;
+  border:0;border-radius:clamp(14px,1.35vw,26px);background:#FF681A;color:#111315;
+  font-size:clamp(17px,2.15vw,40px);font-weight:700;line-height:1.15;
+}
+#calculator .calculator-note{
+  margin:clamp(18px,1.5vw,28px) 0 0;color:#B2B6BB;font-size:clamp(13px,.92vw,17px);line-height:1.45;
+}
+@media(max-width:850px){
+  #calculator .calculator{grid-template-columns:1fr}
+  #calculator .calculator-estimate{margin-top:0}
+}
+</style>
+<style id="service-booking-styles">
+#service-booking{
+  --booking-column-gap:clamp(24px,3.2vw,56px);
+  display:grid;grid-template-columns:minmax(0,1.13fr) minmax(0,1fr);align-items:start;
+  gap:var(--booking-column-gap);padding-block:clamp(48px,5vw,96px) clamp(56px,6vw,116px);
+  border:0;background:#21262C;color:#fff;font-family:Montserrat,Arial,sans-serif;
+}
+#service-booking .booking-intro{min-width:0;padding-top:clamp(12px,1.3vw,24px)}
+#service-booking .booking-kicker{
+  display:flex;align-items:center;gap:14px;margin:0;
+  font-size:clamp(15px,1.66vw,32px);font-weight:500;line-height:1.2;
+}
+#service-booking .booking-kicker span{
+  flex:none;width:clamp(7px,.56vw,11px);height:clamp(7px,.56vw,11px);
+  border-radius:50%;background:#FF681A;font-size:0;
+}
+#service-booking h2{
+  margin:clamp(12px,.9vw,18px) 0 0;
+  font-size:clamp(28px,3.1vw,62px);font-weight:800;line-height:1.08;letter-spacing:-.015em;
+}
+#service-booking .booking-photo{
+  display:block;width:100%;height:auto;margin-top:clamp(16px,3vw,54px);
+  mask-image:linear-gradient(to right,transparent,#000 12%,#000 85%,transparent),
+    linear-gradient(to bottom,transparent,#000 14%,#000 78%,transparent);
+  mask-composite:intersect;
+}
+#service-booking-form{
+  --booking-radius:clamp(20px,1.9vw,36px);
+  position:relative;min-width:0;padding:clamp(20px,3vw,56px);
+  border:1px solid #868B90;border-radius:var(--booking-radius);
+  background:linear-gradient(145deg,#ffffff26,#ffffff0a 55%,#ffffff1a);
+  backdrop-filter:blur(12px);
+}
+#service-booking-form::before{
+  content:"";position:absolute;inset:-1px -1px auto;height:36px;
+  border:2px solid #FF681A;border-bottom:0;
+  border-radius:var(--booking-radius) var(--booking-radius) 0 0;
+  mask-image:linear-gradient(#000 18%,transparent);pointer-events:none;
+}
+#service-booking-form .booking-fields{display:grid;gap:clamp(12px,1.05vw,20px)}
+#service-booking-form input:not([type="hidden"]),#service-booking-form select,#service-booking-form textarea{
+  display:block;width:100%;min-width:0;min-height:clamp(46px,4vw,72px);
+  padding:10px clamp(12px,1.45vw,28px);border:1px solid #868B90;border-radius:clamp(10px,1vw,18px);
+  background:#21262C99;color:#fff;color-scheme:dark;
+  font:inherit;font-size:clamp(15px,1.4vw,25px);line-height:1.3;
+}
+#service-booking-form input::placeholder,#service-booking-form textarea::placeholder{
+  color:#f7f7f5;opacity:1;
+}
+#service-booking-form select:invalid{color:#f7f7f5}
+#service-booking-form option{background:#21262C;color:#fff}
+#service-booking-form textarea{min-height:clamp(84px,6.65vw,118px);resize:vertical}
+#service-booking-form .booking-action{margin-top:clamp(20px,1.9vw,34px)}
+#service-booking-form button{
+  display:flex;align-items:center;justify-content:center;gap:clamp(9px,1vw,18px);
+  width:100%;min-height:clamp(54px,4.8vw,86px);padding:10px 12px;border:0;
+  border-radius:clamp(12px,1.1vw,20px);background:#FF681A;color:#111315;
+  font-size:clamp(16px,1.65vw,30px);font-weight:800;line-height:1.15;
+}
+#service-booking-form button span{
+  font-size:1.35em;line-height:1;color:transparent;background:#111315;
+  mask:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20fill='none'%3E%3Cpath%20d='m9%205%207%207-7%207'%20stroke='black'%20stroke-width='3'%20stroke-linecap='round'%20stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+}
+#service-booking-form .booking-availability,#service-booking-form .booking-status{
+  color:#B2B6BB;text-align:center;font-size:clamp(13px,1.1vw,19px);line-height:1.4;
+}
+#service-booking-form .booking-availability{margin:8px 0 0}
+#service-booking-form .booking-status{margin:0}
+#service-booking-form .booking-status:not(:empty){margin-top:8px}
+@media(min-width:851px){
+  #service-booking .booking-photo{
+    width:calc(100% + var(--booking-column-gap) - 6px);aspect-ratio:1.23;
+    object-fit:cover;object-position:68% center;
+  }
+}
+@media(max-width:850px){
+  #service-booking{grid-template-columns:1fr}
+  #service-booking .booking-intro{padding-top:0}
+}
+</style>
+<style id="service-gallery-styles">
+#service-gallery{
+  --gallery-height:clamp(230px,24vw,560px);
+  padding-block:clamp(24px,3vw,60px) clamp(36px,4vw,76px);
+  border:0;color:var(--white);font-family:Montserrat,Arial,sans-serif;
+}
+#service-gallery .gallery-kicker{
+  display:flex;align-items:center;gap:14px;margin:0;color:inherit;
+  font-size:clamp(15px,1.66vw,32px);font-weight:500;line-height:1.2;
+}
+#service-gallery .gallery-kicker span{
+  flex:none;width:clamp(7px,.56vw,11px);aspect-ratio:1;border-radius:50%;background:var(--orange);font-size:0;
+}
+#service-gallery h2{
+  margin:clamp(12px,.9vw,18px) 0 0;
+  font-size:clamp(28px,3.1vw,62px);font-weight:800;line-height:1.08;letter-spacing:-.015em;
+}
+#service-gallery .gallery-frame{
+  position:relative;margin-top:clamp(24px,2.4vw,44px);
+  /* Convert the main-content gutters to percentages of its inner width. */
+  margin-inline:calc(-1 * clamp(5.55555556%,50% - 280px,21.42857143%));
+}
+#service-gallery .gallery-track{
+  display:flex;gap:8px;overflow:auto hidden;overscroll-behavior-x:contain;
+  scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#868b90 #21262c;
+}
+#service-gallery .gallery-photo{
+  --photo-ratio:.75;
+  display:block;flex:1 0 calc(var(--gallery-height) * var(--photo-ratio));
+  min-width:0;height:var(--gallery-height);scroll-snap-align:start;cursor:zoom-in;
+}
+#service-gallery .gallery-photo:first-child{--photo-ratio:calc(4 / 3)}
+#service-gallery .gallery-photo:last-child{--photo-ratio:calc(921 / 1448)}
+#service-gallery .gallery-photo img{display:block;width:100%;height:100%;object-fit:cover}
+#service-gallery .gallery-track:focus-visible,#service-gallery .gallery-photo:focus-visible,
+#service-gallery .gallery-arrow:focus-visible{outline-offset:-3px}
+#service-gallery .gallery-arrow{
+  position:absolute;z-index:1;top:calc(var(--gallery-height) / 2);transform:translateY(-50%);
+  display:grid;place-items:center;width:48px;height:64px;padding:0;border:0;
+  color:var(--orange);background:linear-gradient(90deg,#111315d9,transparent);
+}
+#service-gallery .gallery-arrow[hidden]{display:none}
+#service-gallery .gallery-arrow:disabled{opacity:.45;cursor:default;pointer-events:none}
+#service-gallery .gallery-arrow::before{
+  content:"";width:16px;height:16px;border:solid currentColor;border-width:0 3px 3px 0;
+}
+#service-gallery .gallery-arrow--prev{left:0}
+#service-gallery .gallery-arrow--prev::before{transform:translateX(3px) rotate(135deg)}
+#service-gallery .gallery-arrow--next{right:0;background:linear-gradient(270deg,#111315d9,transparent)}
+#service-gallery .gallery-arrow--next::before{transform:translateX(-3px) rotate(-45deg)}
+#service-gallery .gallery-note{
+  margin:12px 0 0;color:#b2b6bb;font-size:clamp(12px,1vw,15px);line-height:1.4;
+}
+#service-gallery-dialog{
+  width:fit-content;max-width:96vw;max-height:calc(100dvh - 32px);
+  padding:0;border:0;border-radius:0;background:#111315;overflow:visible;
+}
+#service-gallery-dialog::backdrop{background:#111315eb}
+#service-gallery-dialog img{
+  display:block;width:auto;height:auto;max-width:min(94vw,1600px);max-height:calc(100dvh - 32px);
+  object-fit:contain;
+}
+#service-gallery-dialog .gallery-close{
+  position:absolute;top:8px;right:8px;display:grid;place-items:center;width:44px;height:44px;
+  padding:0;border:0;background:#111315d9;color:var(--white);
+}
+</style>
+<style id="contacts-styles">
+#contacts,.site-footer{background:#21262C;color:#f7f7f5;font-family:Montserrat,Arial,sans-serif}
+#contacts{
+  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);
+  gap:clamp(24px,3.2vw,56px);padding-block:clamp(48px,5vw,90px) clamp(40px,4vw,72px);border:0;
+}
+#contacts .contact-info{display:flex;flex-direction:column;min-width:0;padding-top:clamp(12px,1.6vw,28px)}
+#contacts h2{
+  display:flex;align-items:center;gap:clamp(10px,1vw,18px);margin:0;color:#FF681A;
+  font-size:clamp(28px,3vw,54px);font-weight:800;line-height:1.1;
+}
+#contacts .contact-dot{
+  flex:none;width:clamp(8px,1vw,17px);aspect-ratio:1;border-radius:50%;background:#f7f7f5;font-size:0;
+}
+#contacts .contact-list{margin:clamp(18px,4vw,62px) 0 0}
+#contacts .contact-row{
+  display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.45fr);
+  align-items:center;gap:clamp(10px,1.25vw,22px);
+}
+#contacts .contact-row{padding-block:clamp(11px,1.35vw,23px);border-bottom:1px solid #868B90}
+#contacts .contact-row dt,#contacts .contact-messengers-label{
+  font-size:clamp(14px,1.25vw,22px);line-height:1.3;
+}
+#contacts .contact-row dd{
+  margin:0;font-size:clamp(15px,1.55vw,29px);font-weight:700;line-height:1.25;overflow-wrap:anywhere;
+}
+#contacts .contact-messengers{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  margin-top:auto;padding-top:clamp(20px,2vw,34px);
+}
+#contacts .contact-socials{display:flex;align-items:center;gap:clamp(6px,.6vw,10px)}
+#contacts .contact-social{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;
+  padding:6px clamp(6px,.6vw,10px);border:1px solid #868B90;border-radius:clamp(8px,.85vw,14px);
+  background:linear-gradient(145deg,#ffffff1c,#ffffff08);backdrop-filter:blur(12px);color:#f7f7f5;
+  font-size:clamp(11px,.92vw,17px);font-weight:700;white-space:nowrap;opacity:1;cursor:default;
+}
+#contacts .contact-social:hover{border-color:#FF681A}
+#contacts .contact-social svg{flex:none;width:clamp(14px,1.2vw,22px);height:auto}
+#contacts .contact-map{
+  --map-radius:clamp(18px,1.9vw,35px);
+  --map-pin-size:clamp(22px,2.5vw,46px);
+  min-width:0;min-height:0;position:relative;aspect-ratio:1.43;align-self:stretch;
+  border:1px solid #868B90;border-radius:var(--map-radius);background:#181e22;
+}
+#contacts .contact-map canvas{
+  display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  border-radius:inherit;filter:grayscale(1);
+}
+#contacts .contact-map::after{
+  content:"";position:absolute;inset:-1px -1px auto;height:36px;pointer-events:none;
+  border:2px solid #FF681A;border-bottom:0;border-radius:var(--map-radius) var(--map-radius) 0 0;
+  mask-image:linear-gradient(#000 18%,transparent);
+}
+#contacts .contact-location{
+  display:flex;align-items:center;gap:8px;position:absolute;inset:48% auto auto 50%;
+  transform:translate(calc(var(--map-pin-size) / -2),-50%);
+}
+#contacts .contact-pin{
+  display:block;position:relative;width:var(--map-pin-size);aspect-ratio:1;flex:none;
+  transform:rotate(-45deg);border-radius:50% 50% 50% 0;background:#FF681A;
+}
+#contacts .contact-pin::after{
+  content:"";position:absolute;inset:27%;background:#fff;border-radius:50%;
+}
+#contacts .contact-map-label{
+  padding:clamp(4px,.65vw,12px) clamp(6px,.9vw,16px);border:1px solid #868B90;
+  border-radius:clamp(8px,.85vw,14px);background:#181e22e8;
+  font-size:clamp(13px,1.4vw,26px);font-weight:800;white-space:nowrap;
+}
+.site-footer{border-top:2px solid #FF681A}
+.site-footer .site-footer-content{
+  display:flex;align-items:center;justify-content:space-between;gap:clamp(12px,1.75vw,32px);
+  padding-block:clamp(22px,2.2vw,40px);
+}
+.site-footer .site-footer-logo{display:block;flex:none;width:clamp(112px,10vw,186px)}
+.site-footer .site-footer-logo img{display:block;width:100%;height:auto}
+.site-footer .site-footer-nav{display:flex;flex:none;align-items:center;gap:clamp(10px,1.5vw,34px)}
+.site-footer .site-footer-nav a{font-size:clamp(13px,1.05vw,19px);font-weight:600}
+.site-footer .site-footer-meta{
+  display:flex;align-items:center;gap:clamp(9px,1.1vw,22px);min-width:0;
+  font-size:clamp(12px,.9vw,16px);line-height:1.35;
+}
+.site-footer .site-footer-copyright{padding-left:clamp(9px,1.1vw,22px);border-left:1px solid #868B90;white-space:nowrap}
+@media(max-width:900px){
+  #contacts{grid-template-columns:minmax(0,1fr)}
+  #contacts .contact-info{padding-top:0}
+  #contacts .contact-messengers{justify-content:flex-start}
+  .site-footer .site-footer-content{flex-wrap:wrap;justify-content:flex-start}
+  .site-footer .site-footer-nav{width:auto;justify-content:flex-start}
+}
+@media(max-width:540px){
+  #contacts .contact-messengers{flex-direction:column;align-items:flex-start}
+  .site-footer .site-footer-nav,.site-footer .site-footer-meta{flex-wrap:wrap}
+  .site-footer .site-footer-meta{width:100%}
+}
+</style>
+<style id="scroll-reveal-styles">
+@media(prefers-reduced-motion:no-preference){
+  [data-scroll-reveal="pending"]{opacity:0}
+  [data-scroll-reveal="visible"]{
+    animation:scroll-reveal 600ms ease-out var(--scroll-reveal-delay,0ms) backwards;
+  }
+  @keyframes scroll-reveal{
+    from{opacity:0;transform:translateY(36px)}
+  }
+}
+</style>
+<style id="back-to-top-styles">
+.back-to-top{
+  position:fixed;z-index:4;
+  right:calc(clamp(8px,2vw,24px) + env(safe-area-inset-right,0px));
+  bottom:calc(clamp(8px,2vw,24px) + env(safe-area-inset-bottom,0px));
+  display:grid;place-items:center;width:44px;height:44px;padding:0;
+  appearance:none;color:var(--orange);background:none;border:0;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transition:opacity 200ms ease-out,visibility 0s linear 200ms;
+}
+.back-to-top.is-visible{
+  opacity:1;visibility:visible;pointer-events:auto;transition-delay:0s;
+}
+@media(prefers-reduced-motion:reduce){.back-to-top{transition:none}}
+</style>
+</head>
+<body id="top">
+<div class="page">
+<header>
+  <a class="brand" href="#top"><img src="box16-logo.svg" width="1035" height="283" alt="Бокс 16. Автосервис в Казани"></a>
+  <nav aria-label="Основное меню">
+    <a href="#services">Услуги</a>
+    <a href="#process">Как работаем</a>
+    <button type="button" data-preview>Контакты</button>
+  </nav>
+</header>
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="copy">
+      <h1 id="hero-title"><span class="title-prefix">АВТОСЕРВИС <span class="title-dot">·</span></span> <span class="title-main">ВСЁ ПО ДЕЛУ</span></h1>
+      <p class="hero-subtitle"><span>ТО, диагностика и ремонт</span><span class="subtitle-dot" aria-hidden="true">·</span><span class="hero-city">КАЗАНЬ</span><span class="subtitle-dot" aria-hidden="true">·</span><span>Смета до начала работ.</span></p>
+      <div class="actions">
+        <button type="button" class="action primary" data-preview>Записаться на ТО</button>
+        <a class="action glass" href="#calculator">Рассчитать стоимость</a>
+      </div>
+    </div>
+    <div class="visual">
+      <figure class="hero-scene" role="img" aria-label="Стальной тормозной диск с оранжевым суппортом на фоне мастерской">
+        <img class="scene-layer scene-studio" src="box16-studio.jpg" width="2560" height="1441" alt="" fetchpriority="high">
+        <img class="scene-layer scene-workshop" src="box16-workshop.jpg" width="2560" height="1423" alt="">
+        <img class="scene-layer scene-grid" src="box16-grid.png" width="2560" height="1440" alt="">
+        <img class="scene-shadow" src="box16-disc-shadow-v2.png" width="1741" height="1900" alt="" aria-hidden="true">
+        <span class="scene-disc scene-disc-opening" aria-hidden="true"></span>
+        <img class="scene-disc" src="box16-brake-disc.png" width="1741" height="1800" alt="" fetchpriority="high">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+          <filter id="workshop-detail-filter" color-interpolation-filters="sRGB">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="4" result="soft"></feGaussianBlur>
+            <feComposite in="SourceGraphic" in2="soft" operator="arithmetic" k2="1.8" k3="-.8"></feComposite>
+          </filter>
+        </svg>
+      </figure>
+      <aside class="estimate" aria-labelledby="estimate-title">
+        <h2 id="estimate-title">Предварительная смета</h2>
+        <div class="estimate-line">
+          <span class="estimate-label" id="estimate-label">Базовое ТО</span>
+          <span class="estimate-value" id="hero-total">1 200 ₽</span>
+        </div>
+      </aside>
+    </div>
+    <!-- Figures approved for the design mockup; owner confirmation is required before publication. -->
+    <ul class="hero-stats" aria-label="О сервисе в цифрах">
+      <li><strong>10+</strong><span>Лет опыта</span></li>
+      <li><strong>5 000+</strong><span>Обслуженных авто</span></li>
+      <li><strong>20+</strong><span>Марок автомобилей</span></li>
+    </ul>
+    <ul class="hero-socials" role="list" aria-label="Социальные сети и мессенджеры">
+      <li><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" role="img" aria-label="ВК" focusable="false"> <path d="M12.09 18.63c-6.84 0-10.74-4.69-10.9-12.5h3.43c.11 5.73 2.64 8.16 4.65 8.66V6.13h3.23v4.94c1.98-.21 4.06-2.46 4.76-4.94h3.23c-.54 3.05-2.79 5.3-4.39 6.22 1.6.75 4.16 2.71 5.14 6.28h-3.56c-.76-2.39-2.71-4.24-5.18-4.49v4.49h-.41Z"/> </svg></li>
+      <li><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" role="img" aria-label="Telegram" focusable="false"> <path d="M22 3.2c.7-.3 1.3.3 1.1.9L20 20c-.1.7-.9 1-1.4.6l-4.9-3.6-2.4 2.3c-.4.4-1.1.2-1.3-.3l-1.8-5.5-4.9-1.6c-.7-.2-.7-1.2 0-1.5L22 3.2ZM9.3 13.1l1.4 4.5.3-3L19 6.9l-9.7 6.2Z" fill-rule="evenodd"/> </svg></li>
+      <li><svg viewBox="0 0 100 100" width="24" height="24" fill="currentColor" role="img" aria-label="MAX" focusable="false"> <path d="M50.7571 0.261719C78.2929 0.261719 99.8857 22.5974 99.8857 50.1474C99.8857 77.6974 77.6071 99.4903 51.0214 99.4903C41.5857 99.4903 37.0143 98.1617 29.65 92.9474C29.1429 92.5903 28.45 92.6831 28.0214 93.1403C22.3571 99.1831 7.85 103.426 7.18571 95.176C7.18571 80.7903 0 71.4474 0 49.876C0 21.5546 23.2214 0.261719 50.7571 0.261719ZM51.5286 24.8117C38.4643 24.126 28.2643 33.1974 26.0143 47.3831C24.15 59.1332 27.45 73.4546 30.2786 74.176C31.4786 74.4832 34.3571 72.276 36.4571 70.2974C36.85 69.926 37.45 69.8617 37.9071 70.1474C41.1786 72.1474 44.8786 73.6474 48.9571 73.8617C62.3714 74.5617 74.2571 64.0617 74.9643 50.6474C75.6643 37.2331 64.9429 25.5046 51.5286 24.8046V24.8117Z" fill-rule="evenodd"/> </svg></li>
+    </ul>
+    <div class="car-brands" role="region" aria-label="Марки автомобилей" tabindex="0">
+      <div class="car-brands-track">
+        <ul class="car-brands-set" role="list">
+          <li class="car-brand" data-brand="toyota"><img src="brands/toyota.svg" width="64" height="44" alt=""><span class="car-brand-name">Toyota</span></li>
+          <li class="car-brand" data-brand="hyundai"><img src="brands/hyundai.svg" width="76" height="40" alt=""><span class="car-brand-name">Hyundai</span></li>
+          <li class="car-brand" data-brand="mercedes"><img src="brands/mercedes.svg" width="42" height="42" alt=""><span class="car-brand-name">Mercedes-Benz</span></li>
+          <li class="car-brand" data-brand="suzuki"><img src="brands/suzuki.svg" width="38" height="40" alt=""><span class="car-brand-name">Suzuki</span></li>
+          <li class="car-brand" data-brand="jaguar"><img src="brands/jaguar.svg" width="100" height="34" alt=""><span class="car-brand-name">Jaguar</span></li>
+          <li class="car-brand" data-brand="mazda"><img src="brands/mazda.svg" width="50" height="40" alt=""><span class="car-brand-name">Mazda</span></li>
+          <li class="car-brand" data-brand="volkswagen"><img src="brands/volkswagen.svg" width="42" height="42" alt=""><span class="car-brand-name">Volkswagen</span></li>
+          <li class="car-brand" data-brand="ford"><img src="brands/ford.svg" width="92" height="36" alt=""><span class="car-brand-name">Ford</span></li>
+        </ul>
+        <ul class="car-brands-set" aria-hidden="true">
+          <li class="car-brand" data-brand="toyota"><img src="brands/toyota.svg" width="64" height="44" alt=""><span class="car-brand-name">Toyota</span></li>
+          <li class="car-brand" data-brand="hyundai"><img src="brands/hyundai.svg" width="76" height="40" alt=""><span class="car-brand-name">Hyundai</span></li>
+          <li class="car-brand" data-brand="mercedes"><img src="brands/mercedes.svg" width="42" height="42" alt=""><span class="car-brand-name">Mercedes-Benz</span></li>
+          <li class="car-brand" data-brand="suzuki"><img src="brands/suzuki.svg" width="38" height="40" alt=""><span class="car-brand-name">Suzuki</span></li>
+          <li class="car-brand" data-brand="jaguar"><img src="brands/jaguar.svg" width="100" height="34" alt=""><span class="car-brand-name">Jaguar</span></li>
+          <li class="car-brand" data-brand="mazda"><img src="brands/mazda.svg" width="50" height="40" alt=""><span class="car-brand-name">Mazda</span></li>
+          <li class="car-brand" data-brand="volkswagen"><img src="brands/volkswagen.svg" width="42" height="42" alt=""><span class="car-brand-name">Volkswagen</span></li>
+          <li class="car-brand" data-brand="ford"><img src="brands/ford.svg" width="92" height="36" alt=""><span class="car-brand-name">Ford</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="main-content">
+  <section class="section services-section" id="services" aria-labelledby="services-title">
+    <div class="services-heading">
+      <p class="services-kicker">УСЛУГИ <span aria-hidden="true">·</span></p>
+      <h2 id="services-title">ЧЕМ МЫ МОЖЕМ ПОМОЧЬ</h2>
+    </div>
+    <div class="services" id="services-list">
+      <div class="service-slot">
+        <article class="service" aria-labelledby="service-to-title">
+          <img class="service-image" src="services/service-01-to.png" width="1086" height="1448" loading="lazy" decoding="async" alt="Канистра моторного масла и масляный фильтр">
+          <div class="service-body">
+            <h3 id="service-to-title">Плановое ТО</h3>
+            <details class="service-details">
+              <summary aria-label="Подробнее об услуге «Плановое ТО»"><span>Подробнее</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="service-description"><p>Замена моторного масла и фильтров. Перечень работ и расходных материалов согласуем до начала обслуживания.</p></div>
+            </details>
+          </div>
+        </article>
+      </div>
+      <div class="service-slot">
+        <article class="service" aria-labelledby="service-suspension-title">
+          <img class="service-image" src="services/service-02-suspension.png" width="1086" height="1448" loading="lazy" decoding="async" alt="Амортизатор с пружиной и детали подвески">
+          <div class="service-body">
+            <h3 id="service-suspension-title">Диагностика<br>ходовой</h3>
+            <details class="service-details">
+              <summary aria-label="Подробнее об услуге «Диагностика ходовой»"><span>Подробнее</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="service-description"><p>Если появился стук или вибрация, мастер осмотрит автомобиль и объяснит, что стоит проверить и отремонтировать.</p></div>
+            </details>
+          </div>
+        </article>
+      </div>
+      <div class="service-slot">
+        <article class="service" aria-labelledby="service-brakes-title">
+          <img class="service-image" src="services/service-03-brakes.png" width="1086" height="1448" loading="lazy" decoding="async" alt="Тормозной диск и тормозные колодки">
+          <div class="service-body">
+            <h3 id="service-brakes-title">Тормозная<br>система</h3>
+            <details class="service-details">
+              <summary aria-label="Подробнее об услуге «Тормозная система»"><span>Подробнее</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="service-description"><p>Проверяем состояние колодок и дисков. Перечень работ и стоимость согласуем после осмотра.</p></div>
+            </details>
+          </div>
+        </article>
+      </div>
+      <div class="service-slot">
+        <article class="service" aria-labelledby="service-diagnostics-title">
+          <img class="service-image" src="services/service-04-diagnostics.png" width="1086" height="1448" loading="lazy" decoding="async" alt="Автомобильный диагностический сканер">
+          <div class="service-body">
+            <h3 id="service-diagnostics-title">Компьютерная<br>диагностика</h3>
+            <details class="service-details">
+              <summary aria-label="Подробнее об услуге «Компьютерная диагностика»"><span>Подробнее</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="service-description"><p>Проверка ошибок и параметров электронных систем автомобиля. Объём диагностики согласуем после уточнения симптомов.</p></div>
+            </details>
+          </div>
+        </article>
+      </div>
+      <div class="service-slot">
+        <article class="service" aria-labelledby="service-engine-title">
+          <img class="service-image" src="services/service-05-engine.png" width="1086" height="1448" loading="lazy" decoding="async" alt="Коленчатый вал, поршни и шестерни двигателя">
+          <div class="service-body">
+            <h3 id="service-engine-title">Ремонт<br>двигателя</h3>
+            <details class="service-details">
+              <summary aria-label="Подробнее об услуге «Ремонт двигателя»"><span>Подробнее</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+              <div class="service-description"><p>Диагностика неисправностей двигателя. Необходимые работы и смету согласуем после осмотра.</p></div>
+            </details>
+          </div>
+        </article>
+      </div>
+    </div>
+    <button class="services-arrow services-arrow--prev" type="button" aria-label="Прокрутить услуги влево" aria-controls="services-list" hidden></button>
+    <button class="services-arrow services-arrow--next" type="button" aria-label="Прокрутить услуги вправо" aria-controls="services-list" hidden></button>
+  </section>
+
+  <section class="section" id="process" aria-labelledby="process-title">
+    <p class="process-kicker">КАК РАБОТАЕМ <span class="process-dot" aria-hidden="true">·</span></p>
+    <h2 id="process-title">
+      <span class="process-title-part">ПРОСТО <span class="process-dot" aria-hidden="true">·</span></span>
+      <span class="process-title-part">ЧЕСТНО <span class="process-dot" aria-hidden="true">·</span></span>
+      <span class="process-title-part">ПО ДЕЛУ</span>
+    </h2>
+    <ol class="process" role="list">
+      <li>
+        <span class="process-number" aria-hidden="true">1</span>
+        <h3>Принимаем заявку</h3>
+        <p class="process-caption">Уточняем задачу</p>
+      </li>
+      <li>
+        <span class="process-number" aria-hidden="true">2</span>
+        <h3>Диагностируем</h3>
+        <p class="process-caption">Определяем объём работ</p>
+      </li>
+      <li>
+        <span class="process-number" aria-hidden="true">3</span>
+        <h3>Согласуем смету</h3>
+        <p class="process-caption">Без скрытых доплат</p>
+      </li>
+      <li>
+        <span class="process-number" aria-hidden="true">4</span>
+        <h3>Выполняем работы</h3>
+        <p class="process-caption">Передаём автомобиль</p>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section" id="calculator" aria-labelledby="calculator-title">
+    <p class="calculator-kicker">КАЛЬКУЛЯТОР ТО <span aria-hidden="true">·</span></p>
+    <h2 id="calculator-title">РАССЧИТАТЬ СТОИМОСТЬ ТО</h2>
+    <div class="calculator">
+      <fieldset id="to-options" aria-label="Параметры ТО">
+        <div class="calculator-field">
+          <label for="to-brand">Марка автомобиля</label>
+          <div class="calculator-select">
+            <input class="calculator-input" id="to-brand" type="text" role="combobox" aria-autocomplete="list"
+              aria-expanded="false" aria-controls="to-brand-list" aria-required="true" autocomplete="off"
+              placeholder="Выберите марку">
+            <ul class="calculator-list" id="to-brand-list" role="listbox" aria-label="Марки автомобилей" hidden></ul>
+          </div>
+          <label class="calculator-manual" hidden>
+            Введите марку
+            <input class="calculator-input" id="to-brand-manual" type="text" maxlength="80" disabled>
+          </label>
+        </div>
+        <div class="calculator-field">
+          <label for="to-model">Модель автомобиля</label>
+          <div class="calculator-select">
+            <input class="calculator-input" id="to-model" type="text" role="combobox" aria-autocomplete="list"
+              aria-expanded="false" aria-controls="to-model-list" aria-required="true" autocomplete="off"
+              placeholder="Выберите модель" disabled>
+            <ul class="calculator-list" id="to-model-list" role="listbox" aria-label="Модели автомобилей" hidden></ul>
+          </div>
+          <label class="calculator-manual" hidden>
+            Введите модель
+            <input class="calculator-input" id="to-model-manual" type="text" maxlength="80" disabled>
+          </label>
+        </div>
+        <div class="calculator-field">
+          <label for="to-work">Тип работ</label>
+          <div class="calculator-select">
+            <select id="to-work" required>
+              <option value="">Выберите тип работ</option>
+            </select>
+          </div>
+        </div>
+        <div class="calculator-field">
+          <label for="to-materials">Расходники</label>
+          <div class="calculator-select">
+            <select id="to-materials" required>
+              <option value="">Выберите вариант</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+      <div class="calculator-estimate">
+        <h3>Предварительная смета</h3>
+        <dl class="calculator-breakdown">
+          <div><dt>Автомобиль</dt><dd id="to-estimate-vehicle">—</dd></div>
+          <div>
+            <dt>Выбранные работы</dt>
+            <dd><span id="to-estimate-work">—</span><small id="to-work-details" hidden></small></dd>
+          </div>
+          <div><dt>Стоимость работ</dt><dd id="to-work-cost">— ₽</dd></div>
+          <div><dt>Стоимость расходников</dt><dd id="to-materials-cost">— ₽</dd></div>
+        </dl>
+        <p class="calculator-materials-note" id="to-materials-note" hidden>Стоимость расходников уточняется</p>
+        <div class="calculator-total">
+          <label class="calculator-total-label" for="to-total">Итого</label>
+          <output id="to-total" for="to-brand to-model to-brand-manual to-model-manual to-work to-materials">— ₽</output>
+        </div>
+        <button type="button" class="calculator-submit" disabled>Записаться на ТО</button>
+        <p class="calculator-disclaimer">Все цены в калькуляторе являются демонстрационными и не отражают фактическую стоимость услуг.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="service-booking" aria-labelledby="service-booking-title">
+    <div class="booking-intro">
+      <p class="booking-kicker">ЗАПИСЬ В СЕРВИС <span aria-hidden="true">·</span></p>
+      <h2 id="service-booking-title" tabindex="-1">ОСТАВИТЬ ЗАЯВКУ</h2>
+      <img class="booking-photo" src="box16-request-tools.jpg" width="940" height="603"
+        loading="lazy" decoding="async" alt="Трещотка и торцевые головки">
+    </div>
+    <form id="service-booking-form" method="post" data-endpoint="https://box16-booking.n-contessa8.workers.dev/booking">
+      <div class="booking-fields">
+        <input type="text" name="name" aria-label="Ваше имя" placeholder="Ваше имя"
+          autocomplete="name" pattern=".*\S.*" maxlength="100" required>
+        <input type="tel" name="phone" aria-label="Номер телефона" placeholder="Номер телефона"
+          autocomplete="tel" maxlength="40" required>
+        <input type="text" name="vehicle" aria-label="Марка и модель автомобиля"
+          placeholder="Марка и модель автомобиля" pattern=".*\S.*" maxlength="180" required>
+        <select name="service" aria-label="Вид услуги" required>
+          <option value="">Вид услуги</option>
+          <option value="maintenance">Плановое ТО</option>
+          <option value="suspension">Диагностика ходовой</option>
+          <option value="brakes">Тормозная система</option>
+          <option value="diagnostics">Компьютерная диагностика</option>
+          <option value="engine">Ремонт двигателя</option>
+          <option value="other">Другая услуга</option>
+        </select>
+        <textarea name="request" rows="3" maxlength="1000" aria-label="Комментарий (необязательно)"
+          placeholder="Комментарий (необязательно)"></textarea>
+      </div>
+      <div hidden><label>Оставьте это поле пустым <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <input type="hidden" name="work">
+      <input type="hidden" name="materials">
+      <input type="hidden" name="estimate">
+      <div class="booking-action">
+        <button type="submit" disabled>Отправить <span aria-hidden="true">→</span></button>
+        <p class="booking-availability">Заявки принимаются 24/7</p>
+        <p class="booking-status" role="status"></p>
+      </div>
+    </form>
+  </section>
+  <section class="section" id="service-gallery" aria-labelledby="service-gallery-title">
+    <p class="gallery-kicker">АТМОСФЕРА СЕРВИСА <span aria-hidden="true">·</span></p>
+    <h2 id="service-gallery-title">БОКС 16 ИЗНУТРИ</h2>
+    <div class="gallery-frame">
+      <div class="gallery-track" id="service-gallery-track" role="group" aria-label="Фотографии мастерской" tabindex="0">
+        <a class="gallery-photo" href="gallery/06-lift-bay.png" aria-haspopup="dialog">
+          <img src="gallery/06-lift-bay.png" width="921" height="1448" alt="Рабочая зона с подъёмником" loading="lazy" decoding="async">
+        </a>
+        <a class="gallery-photo" href="gallery/02-mechanic.png" aria-haspopup="dialog">
+          <img src="gallery/02-mechanic.png" width="1086" height="1448" alt="Механик за работой" loading="lazy" decoding="async">
+        </a>
+        <a class="gallery-photo" href="gallery/03-car-lift.png" aria-haspopup="dialog">
+          <img src="gallery/03-car-lift.png" width="1086" height="1448" alt="Автомобиль на подъёмнике" loading="lazy" decoding="async">
+        </a>
+        <a class="gallery-photo" href="gallery/04-tools.png" aria-haspopup="dialog">
+          <img src="gallery/04-tools.png" width="1086" height="1448" alt="Инструменты мастерской" loading="lazy" decoding="async">
+        </a>
+        <a class="gallery-photo" href="gallery/05-open-hood.png" aria-haspopup="dialog">
+          <img src="gallery/05-open-hood.png" width="1086" height="1448" alt="Автомобиль с открытым капотом" loading="lazy" decoding="async">
+        </a>
+        <a class="gallery-photo" href="gallery/01-workshop.png" aria-haspopup="dialog">
+          <img src="gallery/01-workshop.png" width="1448" height="1086" alt="Общий вид мастерской" loading="lazy" decoding="async">
+        </a>
+      </div>
+      <button class="gallery-arrow gallery-arrow--prev" type="button" aria-label="Прокрутить галерею влево"
+        aria-controls="service-gallery-track" hidden></button>
+      <button class="gallery-arrow gallery-arrow--next" type="button" aria-label="Прокрутить галерею вправо"
+        aria-controls="service-gallery-track" hidden></button>
+    </div>
+    <p class="gallery-note">Демонстрационные изображения</p>
+  </section>
+  <section class="section" id="contacts" aria-labelledby="contacts-title">
+    <div class="contact-info">
+      <h2 id="contacts-title">КОНТАКТЫ <span class="contact-dot" aria-hidden="true">·</span></h2>
+      <dl class="contact-list" aria-label="Демонстрационные контактные данные">
+        <div class="contact-row"><dt>Телефон</dt><dd>+7 123 456-78-99</dd></div>
+        <div class="contact-row"><dt>Адрес</dt><dd>Казань, пр. Мира, 198</dd></div>
+        <div class="contact-row"><dt>Режим работы</dt><dd>с 8:00 до 22:00</dd></div>
+      </dl>
+      <div class="contact-messengers">
+        <span class="contact-messengers-label">Мессенджеры</span>
+        <div class="contact-socials">
+          <button class="contact-social" type="button" disabled>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M22 3.2c.7-.3 1.3.3 1.1.9L20 20c-.1.7-.9 1-1.4.6l-4.9-3.6-2.4 2.3c-.4.4-1.1.2-1.3-.3l-1.8-5.5-4.9-1.6c-.7-.2-.7-1.2 0-1.5L22 3.2ZM9.3 13.1l1.4 4.5.3-3L19 6.9l-9.7 6.2Z" fill-rule="evenodd"/>
+            </svg>
+            Telegram
+          </button>
+          <button class="contact-social" type="button" disabled>
+            <svg viewBox="0 0 100 100" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M50.7571 0.261719C78.2929 0.261719 99.8857 22.5974 99.8857 50.1474C99.8857 77.6974 77.6071 99.4903 51.0214 99.4903C41.5857 99.4903 37.0143 98.1617 29.65 92.9474C29.1429 92.5903 28.45 92.6831 28.0214 93.1403C22.3571 99.1831 7.85 103.426 7.18571 95.176C7.18571 80.7903 0 71.4474 0 49.876C0 21.5546 23.2214 0.261719 50.7571 0.261719ZM51.5286 24.8117C38.4643 24.126 28.2643 33.1974 26.0143 47.3831C24.15 59.1332 27.45 73.4546 30.2786 74.176C31.4786 74.4832 34.3571 72.276 36.4571 70.2974C36.85 69.926 37.45 69.8617 37.9071 70.1474C41.1786 72.1474 44.8786 73.6474 48.9571 73.8617C62.3714 74.5617 74.2571 64.0617 74.9643 50.6474C75.6643 37.2331 64.9429 25.5046 51.5286 24.8046V24.8117Z" fill-rule="evenodd"/>
+            </svg>
+            MAX
+          </button>
+          <button class="contact-social" type="button" disabled>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true" focusable="false">
+              <path d="M12.09 18.63c-6.84 0-10.74-4.69-10.9-12.5h3.43c.11 5.73 2.64 8.16 4.65 8.66V6.13h3.23v4.94c1.98-.21 4.06-2.46 4.76-4.94h3.23c-.54 3.05-2.79 5.3-4.39 6.22 1.6.75 4.16 2.71 5.14 6.28h-3.56c-.76-2.39-2.71-4.24-5.18-4.49v4.49h-.41Z"/>
+            </svg>
+            VK
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="contact-map" role="img" aria-label="Демонстрационная схема карты с меткой БОКС 16">
+      <canvas id="contacts-map-art" width="960" height="670" aria-hidden="true"></canvas>
+      <div class="contact-location" aria-hidden="true">
+        <span class="contact-pin"></span><span class="contact-map-label">БОКС 16</span>
+      </div>
+    </div>
+  </section>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="main-content site-footer-content">
+    <a class="site-footer-logo" href="#top">
+      <img src="box16-logo.svg" width="1035" height="283" alt="Бокс 16. Автосервис в Казани">
+    </a>
+    <nav class="site-footer-nav" aria-label="Навигация в подвале">
+      <a href="#services">Услуги</a>
+      <a href="#process">Как работаем</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="site-footer-meta">
+      <span>Политика конфиденциальности</span>
+      <span class="site-footer-copyright">© БОКС 16, 2026</span>
+    </div>
+  </div>
+</footer>
+</div>
+
+<button class="back-to-top" type="button" aria-label="Наверх" tabindex="-1">
+  <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true" focusable="false">
+    <path d="M2 21 15 8l13 13" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+</button>
+
+<dialog aria-labelledby="preview-title">
+  <h2 id="preview-title"></h2>
+  <p>Этот раздел появится на следующем этапе учебного проекта.</p>
+  <form method="dialog"><button class="action">Закрыть</button></form>
+</dialog>
+
+<script>
+const preview = document.querySelector('dialog')
+const previewTitle = document.querySelector('#preview-title')
+
+for (const button of document.querySelectorAll('[data-preview]')) {
+  button.addEventListener('click', () => {
+    previewTitle.textContent = button.textContent
+    preview.showModal()
+  })
+}
+
+</script>
+<script type="application/json" id="calculator-data">
+{
+  "vehicles": {
+    "Audi": ["A3","A4","A5","A6","A7","A8","Q3","Q5","Q7","Q8"],
+    "BMW": ["1 серия","2 серия","3 серия","4 серия","5 серия","6 серия","7 серия","8 серия","X1","X2","X3","X4","X5","X6","X7"],
+    "Changan": ["Alsvin","CS35 Plus","CS55 Plus","CS75 Plus","UNI-K","UNI-T","UNI-V"],
+    "Chery": ["Tiggo 4","Tiggo 4 Pro","Tiggo 7 Pro","Tiggo 7 Pro Max","Tiggo 8 Pro","Tiggo 8 Pro Max","Arrizo 8"],
+    "Chevrolet": ["Aveo","Cruze","Lacetti","Cobalt","Niva","Captiva","Orlando","Tahoe"],
+    "Citroën": ["C3","C4","C5","Berlingo"],
+    "Ford": ["Fiesta","Focus","Fusion","Mondeo","Kuga","EcoSport","Explorer","Transit"],
+    "Geely": ["Atlas","Atlas Pro","Coolray","Monjaro","Tugella","Emgrand","Cityray"],
+    "Haval": ["Jolion","F7","F7x","H3","H5","H6","H7","H9","M6","Dargo"],
+    "Honda": ["Civic","Accord","CR-V","HR-V","Fit","Jazz","Pilot"],
+    "Hyundai": ["Solaris","Accent","Elantra","Sonata","Creta","Tucson","Santa Fe","i30","ix35","Getz"],
+    "Jaguar": ["XE","XF","XJ","E-Pace","F-Pace"],
+    "Kia": ["Rio","Ceed","Cerato","Optima","K5","Sportage","Sorento","Soul","Seltos","Picanto"],
+    "Lada": ["Granta","Vesta","Largus","Priora","Kalina","XRAY","Niva Legend","Niva Travel","Samara"],
+    "Land Rover": ["Discovery","Freelander","Defender","Range Rover","Evoque","Velar"],
+    "Lexus": ["IS","ES","GS","LS","NX","RX","GX","LX","UX"],
+    "Mazda": ["2","3","6","CX-3","CX-5","CX-7","CX-9","CX-30","CX-60"],
+    "Mercedes-Benz": ["A","B","C","E","S","G-класс","CLA","CLS","GLA","GLB","GLC","GLE","GLS"],
+    "Mitsubishi": ["Lancer","ASX","Outlander","Pajero","Pajero Sport","Eclipse Cross","L200"],
+    "Nissan": ["Almera","Qashqai","X-Trail","Juke","Murano","Note","Tiida","Teana","Terrano","Patrol"],
+    "Omoda": ["C5","S5","S5 GT"],
+    "Opel": ["Astra","Corsa","Insignia","Mokka","Zafira","Vectra","Antara"],
+    "Peugeot": ["206","207","208","308","408","508","2008","3008","5008","Partner"],
+    "Renault": ["Logan","Sandero","Duster","Kaptur","Arkana","Megane","Fluence","Koleos","Symbol"],
+    "Skoda": ["Fabia","Rapid","Octavia","Superb","Yeti","Karoq","Kodiaq"],
+    "Subaru": ["Forester","Outback","Impreza","Legacy","XV","Tribeca"],
+    "Suzuki": ["Swift","SX4","Vitara","Grand Vitara","Jimny"],
+    "Toyota": ["Camry","Corolla","RAV4","Avensis","Yaris","Highlander","Land Cruiser","Prado","Hilux"],
+    "Volkswagen": ["Polo","Golf","Passat","Jetta","Tiguan","Touareg","Taos","T-Roc","Transporter"],
+    "Volvo": ["S40","S60","S80","S90","V40","V60","V90","XC40","XC60","XC70","XC90"]
+  },
+  "works": {
+    "basic": {"name":"Базовое ТО","price":1200,"details":"Замена масла двигателя и масляного фильтра."},
+    "standard": {"name":"Стандартное ТО","price":2100,"details":"Базовое ТО, замена воздушного и салонного фильтров."},
+    "extended": {"name":"Расширенное ТО","price":3500,"details":"Стандартное ТО и общая диагностика автомобиля."},
+    "air-filter": {"name":"Замена воздушного фильтра","price":400},
+    "cabin-filter": {"name":"Замена салонного фильтра","price":500},
+    "fuel-filter": {"name":"Замена топливного фильтра","price":800},
+    "spark-plugs": {"name":"Замена свечей зажигания","price":1200},
+    "manual-oil": {"name":"Замена масла в МКПП","price":1500},
+    "automatic-oil": {"name":"Замена масла в АКПП","price":3500},
+    "coolant": {"name":"Замена антифриза","price":1800},
+    "brake-fluid": {"name":"Замена тормозной жидкости","price":1500}
+  },
+  "materials": {
+    "own": {"name":"Свои расходники","rate":0},
+    "aftermarket": {"name":"Расходники сервиса — аналоги","rate":0.8},
+    "original": {"name":"Расходники сервиса — оригинальные","rate":1.5},
+    "consultation": {"name":"Нужна консультация","rate":null}
+  }
+}
+</script>
+<script id="calculator-logic">
+{
+  const data = JSON.parse(document.getElementById('calculator-data').textContent)
+  const calculator = document.getElementById('calculator')
+  const workSelect = calculator.querySelector('#to-work')
+  const materialsSelect = calculator.querySelector('#to-materials')
+  const brandInput = calculator.querySelector('#to-brand')
+  const modelInput = calculator.querySelector('#to-model')
+  const manualBrand = calculator.querySelector('#to-brand-manual')
+  const manualModel = calculator.querySelector('#to-model-manual')
+  const submit = calculator.querySelector('.calculator-submit')
+  const estimateVehicle = calculator.querySelector('#to-estimate-vehicle')
+  const estimateWork = calculator.querySelector('#to-estimate-work')
+  const workDetails = calculator.querySelector('#to-work-details')
+  const workCost = calculator.querySelector('#to-work-cost')
+  const materialsCost = calculator.querySelector('#to-materials-cost')
+  const materialsNote = calculator.querySelector('#to-materials-note')
+  const total = calculator.querySelector('#to-total')
+  const heroTotal = document.getElementById('hero-total')
+  const heroLabel = document.getElementById('estimate-label')
+  const booking = document.getElementById('service-booking')
+  const bookingTitle = document.getElementById('service-booking-title')
+  const bookingForm = document.getElementById('service-booking-form')
+  const otherBrand = 'Другая марка'
+  const otherModel = 'Другая модель'
+  const emptyAmount = '— ₽'
+  const money = new Intl.NumberFormat('ru-RU', {
+    style: 'currency', currency: 'RUB', maximumFractionDigits: 0
+  })
+
+  function createVehiclePicker(input, onChange) {
+    const list = document.getElementById(input.getAttribute('aria-controls'))
+    const field = input.parentElement
+    let choices = []
+    let selection = ''
+    let active = -1
+
+    function close() {
+      list.hidden = true
+      input.setAttribute('aria-expanded', 'false')
+      input.removeAttribute('aria-activedescendant')
+      input.value = selection
+      active = -1
+    }
+
+    function open(query = '') {
+      const search = query.trim().toLocaleLowerCase('ru')
+      const lastChoice = choices.at(-1)
+      const matches = choices.filter(choice => choice === lastChoice || choice.toLocaleLowerCase('ru').includes(search))
+      const options = matches.map((choice, index) => {
+        const option = document.createElement('li')
+        option.id = input.id + '-option-' + index
+        option.setAttribute('role', 'option')
+        option.setAttribute('aria-selected', String(choice === selection))
+        option.textContent = choice
+        return option
+      })
+      list.replaceChildren(...options)
+      list.hidden = false
+      list.scrollTop = 0
+      input.setAttribute('aria-expanded', 'true')
+      input.removeAttribute('aria-activedescendant')
+      active = -1
+    }
+
+    function moveActive(index) {
+      const option = list.children[index]
+      if (!option) return
+      list.children[active]?.classList.remove('is-active')
+      active = index
+      option.classList.add('is-active')
+      input.setAttribute('aria-activedescendant', option.id)
+      const top = option.offsetTop
+      const bottom = top + option.offsetHeight
+      if (top < list.scrollTop) list.scrollTop = top
+      else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight
+    }
+
+    function choose(option) {
+      const value = option.textContent
+      const changed = value !== selection
+      selection = value
+      close()
+      if (changed) onChange(value)
+    }
+
+    function showChoices() {
+      if (!list.hidden || input.disabled) return
+      open()
+      if (selection) input.select()
+    }
+
+    input.addEventListener('focus', showChoices)
+    input.addEventListener('click', showChoices)
+    input.addEventListener('input', () => open(input.value))
+    input.addEventListener('keydown', event => {
+      if (event.isComposing) return
+      switch (event.key) {
+        case 'ArrowDown':
+        case 'ArrowUp': {
+          if (list.hidden) open()
+          event.preventDefault()
+          const last = list.children.length - 1
+          const next = event.key === 'ArrowDown'
+            ? Math.min(active + 1, last)
+            : (active < 0 ? last : Math.max(active - 1, 0))
+          moveActive(next)
+          break
+        }
+        case 'Enter':
+          if (!list.hidden && list.children.length) {
+            event.preventDefault()
+            choose(list.children[Math.max(active, 0)])
+          }
+          break
+        case 'Escape':
+          if (!list.hidden) {
+            event.preventDefault()
+            close()
+          }
+          break
+        case 'Tab':
+          close()
+          break
+      }
+    })
+
+    list.addEventListener('mousedown', event => {
+      if (event.target.closest('[role="option"]')) event.preventDefault()
+    })
+    list.addEventListener('click', event => {
+      const option = event.target.closest('[role="option"]')
+      if (option) choose(option)
+    })
+
+    function closeOutside(event) {
+      if (!list.hidden && !field.contains(event.target)) close()
+    }
+    document.addEventListener('pointerdown', closeOutside)
+    document.addEventListener('focusin', closeOutside)
+
+    return {
+      get value() { return selection },
+      setChoices(values) {
+        choices = values
+        selection = ''
+        input.disabled = choices.length === 0
+        close()
+      }
+    }
+  }
+
+  function setManualField(input, visible) {
+    input.parentElement.hidden = !visible
+    input.disabled = !visible
+    if (!visible) input.value = ''
+  }
+
+  function resetModels() {
+    const brand = brandPicker.value
+    const models = brand && brand !== otherBrand ? data.vehicles[brand] : []
+    modelPicker.setChoices(brand ? [...models, otherModel] : [])
+    setManualField(manualModel, false)
+  }
+
+  const modelPicker = createVehiclePicker(modelInput, value => {
+    setManualField(manualModel, value === otherModel)
+    updateEstimate()
+    if (value === otherModel) manualModel.focus()
+  })
+  const brandPicker = createVehiclePicker(brandInput, value => {
+    setManualField(manualBrand, value === otherBrand)
+    resetModels()
+    updateEstimate()
+    if (value === otherBrand) manualBrand.focus()
+  })
+
+  for (const [id, work] of Object.entries(data.works)) workSelect.add(new Option(work.name, id))
+  for (const [id, materials] of Object.entries(data.materials)) materialsSelect.add(new Option(materials.name, id))
+  brandPicker.setChoices([...Object.keys(data.vehicles).sort((a, b) => a.localeCompare(b, 'ru')), otherBrand])
+  resetModels()
+
+  function getEstimate() {
+    const brand = brandPicker.value === otherBrand ? manualBrand.value.trim() : brandPicker.value
+    const model = modelPicker.value === otherModel ? manualModel.value.trim() : modelPicker.value
+    const work = data.works[workSelect.value]
+    const materials = data.materials[materialsSelect.value]
+    const materialsPrice = work && materials && materials.rate !== null
+      ? Math.round(work.price * materials.rate)
+      : null
+    const ready = Boolean(brand && model && work && materials)
+    return { brand, model, work, materials, materialsPrice, ready,
+      amount: ready ? work.price + (materialsPrice ?? 0) : null }
+  }
+
+  function updateEstimate() {
+    const estimate = getEstimate()
+    const { brand, model, work, materials, materialsPrice, ready, amount } = estimate
+    estimateVehicle.textContent = [brand, model].filter(Boolean).join(' ') || '—'
+    estimateWork.textContent = work?.name ?? '—'
+    workDetails.textContent = work?.details ?? ''
+    workDetails.hidden = !work?.details
+    workCost.textContent = work ? money.format(work.price) : emptyAmount
+    materialsCost.textContent = materialsPrice === null ? emptyAmount : money.format(materialsPrice)
+    materialsNote.hidden = materials?.rate !== null
+    total.value = ready ? money.format(amount) : emptyAmount
+    submit.disabled = !ready
+
+    heroTotal.textContent = ready ? money.format(amount) : money.format(data.works.basic.price)
+    heroLabel.textContent = ready ? (work.details ? work.name : 'Работы по ТО') : data.works.basic.name
+  }
+
+  manualBrand.addEventListener('input', () => {
+    resetModels()
+    updateEstimate()
+  })
+  manualModel.addEventListener('input', updateEstimate)
+  workSelect.addEventListener('change', updateEstimate)
+  materialsSelect.addEventListener('change', updateEstimate)
+  window.addEventListener('pageshow', updateEstimate)
+
+  submit.addEventListener('click', () => {
+    const estimate = getEstimate()
+    if (!estimate.ready) return
+    const { brand, model, work, materials, amount } = estimate
+    bookingForm.elements.namedItem('vehicle').value = [brand, model].join(' ')
+    const service = bookingForm.elements.namedItem('service')
+    if (!service.value) service.value = 'maintenance'
+    bookingForm.querySelector('.booking-status').textContent = ''
+    bookingForm.elements.namedItem('work').value = work.name
+    bookingForm.elements.namedItem('materials').value = materials.name
+    bookingForm.elements.namedItem('estimate').value = money.format(amount)
+    bookingTitle.focus({ preventScroll: true })
+    booking.scrollIntoView({
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start'
+    })
+  })
+  updateEstimate()
+}
+</script>
+<script id="service-booking-logic">
+{
+  const form = document.getElementById('service-booking-form')
+  const endpoint = form.dataset.endpoint.trim()
+  const phone = form.elements.namedItem('phone')
+  const status = form.querySelector('.booking-status')
+  const submit = form.querySelector('button[type="submit"]')
+
+  function validatePhone() {
+    const value = phone.value.trim()
+    const digitCount = value.replace(/\D/g, '').length
+    const valid = /^\+?[\d\s().-]+$/.test(value) && digitCount >= 10 && digitCount <= 15
+    phone.setCustomValidity(value && !valid ? 'Введите номер телефона из 10–15 цифр.' : '')
+  }
+
+  phone.addEventListener('input', validatePhone)
+  form.addEventListener('input', () => {
+    if (!submit.disabled) status.textContent = ''
+  })
+  form.addEventListener('submit', async event => {
+    event.preventDefault()
+    if (submit.disabled) return
+    validatePhone()
+    if (!form.reportValidity()) return
+    if (!endpoint) {
+      status.textContent = 'Демонстрационный режим. Данные проверены, заявка не отправлена.'
+      return
+    }
+
+    const booking = Object.fromEntries(new FormData(form))
+    const controller = new AbortController()
+    const timeout = setTimeout(() => controller.abort(), 15000)
+    submit.disabled = true
+    status.textContent = 'Отправляем заявку…'
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'omit',
+        redirect: 'error',
+        body: JSON.stringify(booking),
+        signal: controller.signal
+      })
+
+      if (response.status === 429) {
+        status.textContent = 'Слишком много попыток. Попробуйте через минуту.'
+      } else if (response.status === 400 || response.status === 413) {
+        status.textContent = 'Проверьте данные заявки и попробуйте ещё раз.'
+      } else if (response.ok && (await response.json())?.ok === true) {
+        if ([...new FormData(form)].every(([name, value]) => booking[name] === value)) form.reset()
+        status.textContent = 'Заявка отправлена. Мы свяжемся с вами по указанному номеру.'
+      } else {
+        status.textContent = 'Не удалось подтвердить отправку. Попробуйте позже.'
+      }
+    } catch {
+      status.textContent = 'Не удалось подтвердить отправку. Попробуйте позже.'
+    } finally {
+      clearTimeout(timeout)
+      submit.disabled = false
+    }
+  })
+  submit.disabled = false
+}
+</script>
+<script id="services-navigation">
+{
+  const list = document.querySelector('#services-list')
+  const section = list.closest('#services')
+  const heading = section.querySelector('.services-heading')
+  const [firstSlot, secondSlot] = list.children
+  const image = firstSlot.querySelector('.service-image')
+  const prev = section.querySelector('.services-arrow--prev')
+  const next = section.querySelector('.services-arrow--next')
+
+  function updateArrows() {
+    const limit = list.scrollWidth - list.clientWidth
+    prev.hidden = next.hidden = limit <= 1
+    prev.disabled = list.scrollLeft <= 1
+    next.disabled = list.scrollLeft >= limit - 1
+  }
+
+  function updateLayout() {
+    const imageRect = image.getBoundingClientRect()
+    const imageInset = imageRect.top - image.parentElement.getBoundingClientRect().top
+    const middle = firstSlot.getBoundingClientRect().top - section.getBoundingClientRect().top
+      + imageInset + imageRect.height / 2
+    section.style.setProperty('--services-image-center', `${middle}px`)
+    updateArrows()
+  }
+
+  prev.addEventListener('click', () => list.scrollBy(firstSlot.offsetLeft - secondSlot.offsetLeft, 0))
+  next.addEventListener('click', () => list.scrollBy(secondSlot.offsetLeft - firstSlot.offsetLeft, 0))
+  list.addEventListener('scroll', updateArrows, { passive: true })
+
+  const observer = new ResizeObserver(updateLayout)
+  observer.observe(heading)
+  observer.observe(list)
+  observer.observe(image)
+  updateLayout()
+}
+</script>
+<script id="contacts-map-script">
+{
+  const canvas = document.getElementById('contacts-map-art')
+  const ctx = canvas.getContext('2d')
+  if (ctx) {
+    const ground = ctx.createLinearGradient(0, 0, 960, 670)
+    ground.addColorStop(0, '#22282c')
+    ground.addColorStop(1, '#11171b')
+    ctx.fillStyle = ground
+    ctx.fillRect(0, 0, 960, 670)
+
+    ctx.save()
+    ctx.translate(475, 320)
+    ctx.rotate(-0.37)
+    const buildings = [
+      [-535,-255,122,35],[-529,-207,87,25],[-375,-285,114,42],[-378,-225,66,25],[-300,-223,53,46],
+      [-210,-272,95,30],[-197,-228,124,35],[-45,-291,113,35],[-30,-246,130,34],
+      [135,-261,99,46],[247,-265,65,27],[338,-267,133,35],[365,-208,90,36],
+      [-532,-120,80,38],[-417,-133,79,50],[-319,-144,74,32],[-317,-102,46,38],
+      [-209,-144,128,34],[-209,-99,60,32],[-135,-98,55,23],[-39,-135,74,55],[46,-141,56,36],
+      [127,-136,57,67],[198,-127,101,32],[331,-130,102,30],[397,-89,94,23],
+      [-521,6,78,37],[-419,18,74,36],[-321,11,78,27],[-312,54,64,36],[-220,25,58,53],[-150,8,73,32],
+      [-40,22,123,38],[-15,74,65,45],[126,26,58,36],[200,11,69,32],[213,57,58,41],
+      [317,26,59,36],[397,29,129,32],[353,81,61,25],
+      [-512,152,90,33],[-407,169,83,58],[-302,163,76,36],[-199,157,83,30],[-208,202,115,38],
+      [-49,179,76,29],[41,164,65,55],[151,174,101,33],[174,222,78,30],[285,171,81,33],[383,160,113,50],
+      [-415,300,111,53],[-283,283,101,43],[-176,318,89,29],[-41,292,116,46],[142,312,96,37],[298,290,123,61],
+    ]
+    const buildingColors = ['#323538', '#2b2e31', '#393c3e', '#25282b']
+    buildings.forEach(([x,y,w,h], index) => {
+      ctx.fillStyle = buildingColors[index % buildingColors.length]
+      ctx.fillRect(x, y, w, h)
+    })
+
+    ctx.lineCap = 'round'
+    ctx.lineJoin = 'round'
+    const roads = [
+      { width:6, color:'#44484b', lines:[
+        'M-600 -287H-401Q-349 -287 -330 -260L-321 -176', 'M-560 -180H544',
+        'M-228 -450V-42Q-228 -16 -260 4L-292 45V121', 'M-57 -190V123',
+        'M280 -433V-118Q280 -78 309 -65H550', 'M-525 273H529',
+        'M390 275V530', 'M-360 278V515', 'M-574 105H466Q503 106 550 76',
+      ] },
+      { width:10, color:'#5a5d60', lines:[
+        'M-570 -50H-311Q-280 -50 -250 -22T-185 4H190Q221 4 249 -21L282 -43H597',
+        'M-96 -540V341L-111 430', 'M317 -350V115Q317 168 341 190L390 233L500 378',
+        'M-403 -436V-248L-442 -133V86L-417 118V375',
+      ] },
+      { width:13, color:'#696c6e', lines:[
+        'M-595 132H607', 'M88 -540V181', 'M88 227V492',
+        'M-569 427L-160 273L66 215', 'M103 195L415 144L579 141',
+      ] },
+    ]
+    for (const road of roads) {
+      ctx.lineWidth = road.width
+      ctx.strokeStyle = road.color
+      for (const line of road.lines) ctx.stroke(new Path2D(line))
+    }
+    ctx.beginPath()
+    ctx.arc(88, 205, 22, 0, 2 * Math.PI)
+    ctx.lineWidth = 13
+    ctx.fillStyle = '#171c20'
+    ctx.strokeStyle = '#696c6e'
+    ctx.fill()
+    ctx.stroke()
+    ctx.restore()
+
+    const shade = ctx.createRadialGradient(490, 315, 110, 490, 315, 630)
+    shade.addColorStop(0, '#11131500')
+    shade.addColorStop(1, '#1113159c')
+    ctx.fillStyle = shade
+    ctx.fillRect(0, 0, 960, 670)
+  }
+}
+</script>
+<dialog id="service-gallery-dialog" aria-label="Просмотр фотографии">
+  <form method="dialog">
+    <button class="gallery-close" type="submit" aria-label="Закрыть фотографию" autofocus>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </form>
+  <img src="gallery/01-workshop.png" alt="" loading="lazy">
+</dialog>
+<script id="service-gallery-script">
+{
+  const gallery = document.getElementById('service-gallery')
+  const track = document.getElementById('service-gallery-track')
+  const photos = Array.from(track.querySelectorAll('.gallery-photo'))
+  const previous = gallery.querySelector('.gallery-arrow--prev')
+  const next = gallery.querySelector('.gallery-arrow--next')
+  const dialog = document.getElementById('service-gallery-dialog')
+  const fullPhoto = dialog.querySelector('img')
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+
+  function updateArrows() {
+    const end = track.scrollWidth - track.clientWidth
+    previous.hidden = next.hidden = end <= 1
+    previous.disabled = track.scrollLeft <= 1
+    next.disabled = track.scrollLeft >= end - 1
+  }
+
+  function scrollGallery(direction) {
+    const left = track.scrollLeft
+    const starts = photos.map(photo => photo.offsetLeft)
+    const target = direction === 1
+      ? starts.find(start => start > left + 1)
+      : starts.findLast(start => start < left - 1)
+    track.scrollTo({
+      left: target ?? (direction === 1 ? track.scrollWidth - track.clientWidth : 0),
+      behavior: reducedMotion.matches ? 'auto' : 'smooth',
+    })
+  }
+
+  previous.addEventListener('click', () => scrollGallery(-1))
+  next.addEventListener('click', () => scrollGallery(1))
+  track.addEventListener('scroll', updateArrows, { passive: true })
+  new ResizeObserver(updateArrows).observe(track)
+  updateArrows()
+
+  track.addEventListener('click', (event) => {
+    const photo = event.target.closest('.gallery-photo')
+    if (!photo || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ||
+      typeof dialog.showModal !== 'function') return
+
+    event.preventDefault()
+    fullPhoto.src = photo.href
+    fullPhoto.alt = photo.querySelector('img').alt
+    dialog.showModal()
+  })
+
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close()
+  })
+}
+</script>
+<script id="scroll-reveal-script">
+(() => {
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+  if (reducedMotion.matches || typeof IntersectionObserver !== 'function') return
+
+  const targets = document.querySelectorAll(`
+    #services > .services-heading,
+    #services .service-slot,
+    #process > .process-kicker,
+    #process > h2,
+    #process .process > li,
+    :is(#calculator, #service-booking, #service-gallery, #contacts) > *,
+    .site-footer-content
+  `)
+  // Match the starting offset so the animation is visible from its first frames.
+  const observer = new IntersectionObserver(entries => {
+    const groupDelays = new Map()
+
+    for (const {isIntersecting, target} of entries) {
+      if (!isIntersecting || target.dataset.scrollReveal !== 'pending') continue
+      observer.unobserve(target)
+
+      if (target.matches('.service-slot, .process > li')) {
+        const group = target.parentElement
+        const delay = groupDelays.get(group) ?? 0
+        target.style.setProperty('--scroll-reveal-delay', `${delay}ms`)
+        groupDelays.set(group, delay + 80)
+      }
+
+      target.dataset.scrollReveal = 'visible'
+    }
+  }, {rootMargin: '0px 0px -36px 0px'})
+
+  for (const target of targets) {
+    if (target.matches(':focus-within')) continue
+    observer.observe(target)
+    target.dataset.scrollReveal = 'pending'
+  }
+
+  document.addEventListener('focusin', ({target}) => {
+    const block = target.closest('[data-scroll-reveal]')
+    if (!block) return
+    observer.unobserve(block)
+    block.removeAttribute('data-scroll-reveal')
+  })
+
+  reducedMotion.addEventListener('change', () => {
+    observer.disconnect()
+    for (const target of targets) target.removeAttribute('data-scroll-reveal')
+  }, {once: true})
+})()
+</script>
+<script id="back-to-top-script">
+(() => {
+  const button = document.querySelector('.back-to-top')
+  const hero = document.querySelector('.hero')
+  const topLink = document.querySelector('header .brand')
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+
+  function updateVisibility() {
+    const visible = hero.getBoundingClientRect().bottom <= 0
+    button.classList.toggle('is-visible', visible)
+    button.tabIndex = visible ? 0 : -1
+  }
+
+  button.addEventListener('click', event => {
+    if (event.detail === 0) topLink.focus({preventScroll: true})
+    window.scrollTo({top: 0, behavior: reducedMotion.matches ? 'auto' : 'smooth'})
+  })
+
+  window.addEventListener('scroll', updateVisibility, {passive: true})
+  window.addEventListener('resize', updateVisibility)
+  window.addEventListener('pageshow', updateVisibility)
+  updateVisibility()
+})()
+</script>
+</body>
+</html>
